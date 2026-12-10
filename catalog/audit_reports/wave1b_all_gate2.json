@@ -1,0 +1,3858 @@
+{
+  "timestamp_utc": "2026-12-10T19:59:14Z",
+  "repo_root": "C:\\Users\\x\\Documents\\antigravity\\ramanujan-lost-notebook-lean",
+  "git_head": null,
+  "strict": true,
+  "overall_passed": true,
+  "checks": {
+    "forbidden_tokens": {
+      "passed": true,
+      "files_scanned": 10,
+      "violation_count": 0,
+      "violations": []
+    },
+    "catalog_traceability": {
+      "passed": true,
+      "catalog_files_loaded": [
+        "catalog/pages/forty_identities.json",
+        "catalog/pages/partition_tau.json"
+      ],
+      "catalog_entries_total": 103,
+      "catalog_entries_cas_pass": 99,
+      "wave_files_scanned": 5,
+      "tagged_ids_checked": 69,
+      "violation_count": 0,
+      "violations": [],
+      "tags": [
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 409,
+          "catalog_id": "LN_p135_eq1_1",
+          "associated_decl": "eisensteinQ_cube_sub_eisensteinR_sq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 448,
+          "catalog_id": "LN_p140_eq5_1",
+          "associated_decl": "eisensteinQ_sq_eq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 477,
+          "catalog_id": "LN_p147_eq9_1a",
+          "associated_decl": "eisensteinQ_mul_eisensteinR_eq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 551,
+          "catalog_id": "LN_p147_eq9_1b",
+          "associated_decl": "eisensteinQ_cube_eisensteinR_sq_eq_sigma11",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 596,
+          "catalog_id": "LN_p153_eq13_1",
+          "associated_decl": "eisensteinQ_sq_mul_eisensteinR_eq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 712,
+          "catalog_id": "LN_p135_eq1_4",
+          "associated_decl": "eisensteinQ_sub_eisensteinP_sq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 722,
+          "catalog_id": "LN_p140_eq5_4a",
+          "associated_decl": "eisensteinP_mul_eisensteinQ_sub_eisensteinR",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 732,
+          "catalog_id": "LN_p138_eq3_2",
+          "associated_decl": "eisensteinQ_sq_sub_eisensteinP_mul_eisensteinR",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 742,
+          "catalog_id": "LN_p140_eq5_4b",
+          "associated_decl": "eisensteinP_cube_sub_three_PQ_add_two_R",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 754,
+          "catalog_id": "LN_p143_eq7_1b",
+          "associated_decl": "three_Q_cube_add_two_R_sq_sub_five_PQR",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 766,
+          "catalog_id": "LN_p143_eq7_1c",
+          "associated_decl": "five_Q_cube_add_four_R_sq_sub_eighteen_PQR_add_nine_P_sq_Q_sq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 1931,
+          "catalog_id": "LN_p152_eq12_psi8",
+          "associated_decl": "X_mul_ramanujanPsi_pow_eight",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 40,
+          "catalog_id": "LN_p148_eq9_8a",
+          "associated_decl": "ramanujan_diff_eq_P_integral",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 48,
+          "catalog_id": "LN_p148_eq9_8a",
+          "associated_decl": "ramanujan_diff_eq_P",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 58,
+          "catalog_id": "LN_p148_eq9_8b",
+          "associated_decl": "ramanujan_diff_eq_Q_integral",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 66,
+          "catalog_id": "LN_p148_eq9_8b",
+          "associated_decl": "ramanujan_diff_eq_Q",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 76,
+          "catalog_id": "LN_p148_eq9_8c",
+          "associated_decl": "ramanujan_diff_eq_R_corrected_integral",
+          "found_in_catalog": true,
+          "catalog_status": "RAMANUJAN_SLIP",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": "RAMANUJAN_SLIP with corrected_cas_status='CAS_PASS' in catalog/pages/partition_tau.json (verify Lean statement matches corrected formula)"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 84,
+          "catalog_id": "LN_p148_eq9_8c",
+          "associated_decl": "ramanujan_diff_eq_R_corrected",
+          "found_in_catalog": true,
+          "catalog_status": "RAMANUJAN_SLIP",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": "RAMANUJAN_SLIP with corrected_cas_status='CAS_PASS' in catalog/pages/partition_tau.json (verify Lean statement matches corrected formula)"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 101,
+          "catalog_id": "LN_p148_eq9_8c",
+          "associated_decl": "ramanujan_slip_eq9_8c_coeff1_discrepancy",
+          "found_in_catalog": true,
+          "catalog_status": "RAMANUJAN_SLIP",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": "RAMANUJAN_SLIP with corrected_cas_status='CAS_PASS' in catalog/pages/partition_tau.json (verify Lean statement matches corrected formula)"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 123,
+          "catalog_id": "LN_p148_eq9_8c",
+          "associated_decl": "ramanujan_slip_eq9_8c_disproof",
+          "found_in_catalog": true,
+          "catalog_status": "RAMANUJAN_SLIP",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": "RAMANUJAN_SLIP with corrected_cas_status='CAS_PASS' in catalog/pages/partition_tau.json (verify Lean statement matches corrected formula)"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 135,
+          "catalog_id": "LN_p148_eq9_8c",
+          "associated_decl": "ramanujan_slip_eq9_8c_integral_disproof",
+          "found_in_catalog": true,
+          "catalog_status": "RAMANUJAN_SLIP",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": "RAMANUJAN_SLIP with corrected_cas_status='CAS_PASS' in catalog/pages/partition_tau.json (verify Lean statement matches corrected formula)"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 243,
+          "catalog_id": "LN_p147_eq9_6",
+          "associated_decl": "dissect_partitionGenFun_mod11",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 279,
+          "catalog_id": "LN_p147_eq9_6",
+          "associated_decl": "partitionCount_eleven_mul_add_six_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 667,
+          "catalog_id": "LN_p135_eq1_5",
+          "associated_decl": "eulerProd_pow_24_mod_5",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 691,
+          "catalog_id": "LN_p138_eq3_3",
+          "associated_decl": "eulerProd_pow_24_mod_25",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 795,
+          "catalog_id": "LN_p136_eq1_8",
+          "associated_decl": "dissect_partitionGenFun_mod5",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 821,
+          "catalog_id": "LN_p136_eq1_8",
+          "associated_decl": "partitionCount_five_mul_add_four_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 1105,
+          "catalog_id": "LN_p140_eq4_7",
+          "associated_decl": "ramanujan_most_beautiful_identity",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 1310,
+          "catalog_id": "LN_p140_eq4_7",
+          "associated_decl": "ramanujan_most_beautiful_identity_explicit",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 1331,
+          "catalog_id": "LN_p139_eq3_7",
+          "associated_decl": "dissect_partitionGenFun_mod25",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 1381,
+          "catalog_id": "LN_p139_eq3_7",
+          "associated_decl": "partitionCount_25_mul_add_24_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 108,
+          "catalog_id": "LN_p140_eq5_8",
+          "associated_decl": "dissect_partitionGenFun_mod7",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 134,
+          "catalog_id": "LN_p140_eq5_8",
+          "associated_decl": "partitionCount_seven_mul_add_five_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 846,
+          "catalog_id": "LN_p145_eq8_3",
+          "associated_decl": "ramanujan_mod7_genfun",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1047,
+          "catalog_id": "LN_p145_eq8_3",
+          "associated_decl": "ramanujan_mod7_genfun_explicit",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1156,
+          "catalog_id": "LN_p144_eq7_8a",
+          "associated_decl": "dissect_partitionGenFun_mod49_47",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1164,
+          "catalog_id": "LN_p144_eq7_8a",
+          "associated_decl": "partitionCount_49_mul_add_47_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1174,
+          "catalog_id": "LN_p144_eq7_8b",
+          "associated_decl": "dissect_partitionGenFun_mod49_40",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1182,
+          "catalog_id": "LN_p144_eq7_8b",
+          "associated_decl": "partitionCount_49_mul_add_40_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1192,
+          "catalog_id": "LN_p144_eq7_8c",
+          "associated_decl": "dissect_partitionGenFun_mod49_33",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1200,
+          "catalog_id": "LN_p144_eq7_8c",
+          "associated_decl": "partitionCount_49_mul_add_33_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1210,
+          "catalog_id": "LN_p144_eq7_8d",
+          "associated_decl": "dissect_partitionGenFun_mod49_19",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1218,
+          "catalog_id": "LN_p144_eq7_8d",
+          "associated_decl": "partitionCount_49_mul_add_19_dvd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 259,
+          "catalog_id": "LN_p153_eq12_7",
+          "associated_decl": "ramanujanTau_modEq_sigma11_mod_691",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 295,
+          "catalog_id": "LN_p169_insA_mod2",
+          "associated_decl": "tauGenFun_zmod2_eq_X_mul_psi_expand8",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 317,
+          "catalog_id": "LN_p169_insA_mod2",
+          "associated_decl": "odd_ramanujanTau_iff",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 378,
+          "catalog_id": "LN_p153_eq12_3b",
+          "associated_decl": "ramanujanTau_modEq_sq_mul_sigma7_mod_27",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 389,
+          "catalog_id": "LN_p153_eq12_3a",
+          "associated_decl": "ramanujanTau_modEq_sq_mul_sigma1_mod_9",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 480,
+          "catalog_id": "LN_p173_insG_mod3",
+          "associated_decl": "ramanujanTau_modEq_mul_sigma1_mod_3",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 515,
+          "catalog_id": "LN_p135_eq1_5",
+          "associated_decl": "eulerProd_pow_24_zmod5",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 571,
+          "catalog_id": "LN_p136_eq2_1",
+          "associated_decl": "ramanujanTau_modEq_mul_sigma1_mod_5",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 582,
+          "catalog_id": "LN_p135_eq1_6",
+          "associated_decl": "X_mul_eulerProdPow25_mul_partitionGenFun_zmod5",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 588,
+          "catalog_id": "LN_p170_insA_mod5",
+          "associated_decl": "ramanujanTau_five_mul_mod_5",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 605,
+          "catalog_id": "LN_p138_eq3_3",
+          "associated_decl": "eulerProd_pow_24_zmod25",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 673,
+          "catalog_id": "LN_p138_eq3_5",
+          "associated_decl": "X_mul_eulerProdPow5_pow5_mul_partitionGenFun_zmod25",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 681,
+          "catalog_id": "LN_p139_eq4_2",
+          "associated_decl": "ramanujanTau_modEq_mul_sigma9_mod_25",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 770,
+          "catalog_id": "LN_p141_eq6_2",
+          "associated_decl": "ramanujanTau_modEq_mul_sigma3_mod_7",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 781,
+          "catalog_id": "LN_p170_insA_mod7a",
+          "associated_decl": "ramanujanTau_seven_mul_mod_7",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 838,
+          "catalog_id": "LN_p170_insA_mod7b",
+          "associated_decl": "ramanujanTau_seven_mul_add_six_mod_7",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 858,
+          "catalog_id": "LN_p150_eq10_5",
+          "associated_decl": "tauGenFun_zmod11_eq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 874,
+          "catalog_id": "LN_p152_eq12_1b",
+          "associated_decl": "ramanujanTau_modEq_cube_mul_sigma5_mod_32",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 938,
+          "catalog_id": "LN_p152_eq12_1a",
+          "associated_decl": "ramanujanTau_modEq_cube_mul_sigma1_mod_16",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 995,
+          "catalog_id": "LN_p153_eq12_4d",
+          "associated_decl": "ramanujanTau_modEq_pow5_mul_sigma1_mod_120",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1022,
+          "catalog_id": "LN_p153_eq12_5c",
+          "associated_decl": "ramanujanTau_modEq_pow4_mul_sigma3_mod_168",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1099,
+          "catalog_id": "LN_p153_eq12_6c",
+          "associated_decl": "ramanujanTau_modEq_mul_sigma9_mod_1050",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1135,
+          "catalog_id": "LN_p162_eq17_1",
+          "associated_decl": "tauGenFun_zmod23_eq",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1145,
+          "catalog_id": "LN_p162_eq17_1",
+          "associated_decl": "ramanujanTau_mod_23_of_qnr",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1194,
+          "catalog_id": "LN_p177_insJ_mod176896",
+          "associated_decl": "ramanujanTau_modEq_sigma11_mod_176896_of_odd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1222,
+          "catalog_id": "LN_p176_insJ_mod256",
+          "associated_decl": "ramanujanTau_modEq_sigma11_mod_256_of_odd",
+          "found_in_catalog": true,
+          "catalog_status": "CAS_PASS",
+          "catalog_source": "catalog/pages/partition_tau.json",
+          "passed": true,
+          "reason": null
+        }
+      ],
+      "untagged_wave_theorems": [
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 54,
+          "decl": "constantCoeff_sigmaGen"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 60,
+          "decl": "constantCoeff_eisensteinP"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 65,
+          "decl": "constantCoeff_eisensteinQ"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 70,
+          "decl": "constantCoeff_eisensteinR"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 74,
+          "decl": "smul_eq_natCast_mul"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 78,
+          "decl": "smul_eq_intCast_mul"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 82,
+          "decl": "smul_eq_ofNat_mul"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 87,
+          "decl": "coeff_ofNat_powerSeries"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 94,
+          "decl": "qDeriv_ofNat"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 102,
+          "decl": "qDeriv_ofNat_mul"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 107,
+          "decl": "map_sigmaGen"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 113,
+          "decl": "map_eisensteinP"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 121,
+          "decl": "map_eisensteinQ"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 129,
+          "decl": "map_eisensteinR"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 137,
+          "decl": "map_qDeriv"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 143,
+          "decl": "powerSeries_eq_of_map_intCast_complex"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 151,
+          "decl": "intCast_mul_cancel_powerSeries"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 173,
+          "decl": "qExpansion_E4_eq_eisensteinQ"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 183,
+          "decl": "qExpansion_E6_eq_eisensteinR"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 193,
+          "decl": "qExpansion_E8_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 204,
+          "decl": "qExpansion_E10_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 215,
+          "decl": "qExpansion_691_smul_E12_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 227,
+          "decl": "qExpansion_E14_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 261,
+          "decl": "qExpansion_E2_eq_eisensteinP"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 344,
+          "decl": "qExpansion_normalizedDerivOfComplex"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 619,
+          "decl": "twelve_mul_qDeriv_eisensteinP"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 646,
+          "decl": "three_mul_qDeriv_eisensteinQ"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 678,
+          "decl": "two_mul_qDeriv_eisensteinR"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 794,
+          "decl": "tauGenFun_eq_qDeriv2_sigma7_sub"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 811,
+          "decl": "mul_sigma11_sub_tauGenFun"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 821,
+          "decl": "mul_qDeriv3_sigma5_sub_tauGenFun"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/EisensteinIdentities.lean",
+          "line": 1250,
+          "decl": "sigma11_sub_expand2_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 157,
+          "decl": "tauGenFun_pow_five_eq_qDeriv_mod11"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod11.lean",
+          "line": 234,
+          "decl": "uOp_tauGenFun_pow_five_mod11"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 45,
+          "decl": "expand_expand_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 63,
+          "decl": "map_expand_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 92,
+          "decl": "coeff_scalePS"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 97,
+          "decl": "scalePS_X"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 104,
+          "decl": "scalePS_C"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 108,
+          "decl": "scalePS_expand_of_pow_eq_one"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 116,
+          "decl": "scalePS_qPochhammerInf"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 135,
+          "decl": "qPochhammer_pow_prime_zmod"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 153,
+          "decl": "eulerProd_pow_prime_zmod"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 242,
+          "decl": "eulerProd_pow_prime_sq_zmod"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 311,
+          "decl": "eulerProd_cyclotomic_prod"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 497,
+          "decl": "mul_sum_expand_eq_dissectMat_mulVec"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 569,
+          "decl": "mul_adjugate_dissectMat"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 592,
+          "decl": "prod_scalePS_eq_det_dissectMat"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 759,
+          "decl": "dissect_eulerProd_pow_four_mod5"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 880,
+          "decl": "eulerProd_dissect_five"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod5.lean",
+          "line": 938,
+          "decl": "eulerProd_dissect_five_prod"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 69,
+          "decl": "dissect_eulerProd_pow_six_mod7"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 230,
+          "decl": "eulerProd_dissect_seven"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 305,
+          "decl": "eulerProd_dissect_seven_relations"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/Mod7.lean",
+          "line": 1097,
+          "decl": "dissect_partitionGenFun_mod49_of_mem"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 141,
+          "decl": "eulerProd_pow_prime_zmod"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 190,
+          "decl": "eulerProd_pow_25_zmod25"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 551,
+          "decl": "tauGenFun_zmod5_eq_qDeriv_sigma1"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 598,
+          "decl": "dissect_5_0_tauGenFun_zmod5"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 617,
+          "decl": "tauGenFun_zmod25_eq"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 756,
+          "decl": "tauGenFun_zmod7_eq_qDeriv_sigma3"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 791,
+          "decl": "dissect_7_0_tauGenFun_zmod7"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 831,
+          "decl": "ramanujanTau_mod_7_of_qnr"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 845,
+          "decl": "dissect_7_6_tauGenFun_zmod7"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1214,
+          "decl": "dissect_2_1_tau_sub_sigma11_zmod176896"
+        },
+        {
+          "file": "LostNotebook/PartitionTau/TauCongruences.lean",
+          "line": 1230,
+          "decl": "dissect_2_1_tau_sub_sigma11_zmod256"
+        }
+      ]
+    },
+    "axioms": {
+      "passed": true,
+      "returncode": 0,
+      "modules_audited": [
+        "LostNotebook.Core",
+        "LostNotebook.Core.PartitionTau",
+        "LostNotebook.Core.QPochhammer",
+        "LostNotebook.Core.RamanujanTheta",
+        "LostNotebook.Core.RogersRamanujan",
+        "LostNotebook.PartitionTau.EisensteinIdentities",
+        "LostNotebook.PartitionTau.Mod11",
+        "LostNotebook.PartitionTau.Mod5",
+        "LostNotebook.PartitionTau.Mod7",
+        "LostNotebook.PartitionTau.TauCongruences"
+      ],
+      "public_theorems_audited": 301,
+      "total_constants_checked": 1219,
+      "axioms_histogram": {
+        "Classical.choice": 301,
+        "Quot.sound": 301,
+        "propext": 301
+      },
+      "violation_count": 0,
+      "violations": [],
+      "theorems": [
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_dissect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_dissect_partitionGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_partitionGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_qDeriv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_sigmaGen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_tauGenFun_eq_intCast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_tauGenFun_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_tauGenFun_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.coeff_uOp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.constantCoeff_partitionGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_X_pow_mul_of_le",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_expand_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_mul_expand",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.dissect_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.eq_iff_forall_dissect_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.eulerProd_mul_partitionGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.hasSum_tauGenFun_complex",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.map_dissect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.map_partitionGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.map_tauGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.partitionGenFun_eq_invOfUnit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.partitionGenFun_eq_natPartition_genFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.partitionGenFun_mul_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_expand",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qDeriv_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qExpansion_discriminant_coeff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.qExpansion_discriminant_eq_tauGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.ramanujanTau_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.ramanujanTau_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.sum_dissect_expand",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.uOp_expand_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.PartitionTau",
+          "decl": "LostNotebook.uOp_mul_expand",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.coeff_finset_prod_eq_of_forall_coeff_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.coeff_mul_eq_of_forall_coeff_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.coeff_mul_one_sub_mul_pow_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.coeff_pow_eq_zero_of_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.coeff_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.coeff_qPochhammer_eq_coeff_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.constantCoeff_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.constantCoeff_eulerProdPow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.constantCoeff_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.constantCoeff_qPochhammerInf_eq_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.dedekindEta_eq_qParam_mul_eulerFunction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.dedekindEta_eq_qParam_mul_qPochhammerInfC",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.eulerFunction_eq_qPochhammerInfC",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.eulerProdPow_eq_expand",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.eulerProdPow_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.eulerProd_eq_pentagonalSeries",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.eulerProd_mul_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.eulerProd_split_even_odd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.expand_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.hasProd_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.hasSum_eulerProd_eulerFunction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.isUnit_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.isUnit_eulerProdPow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.isUnit_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.map_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.map_eulerProdPow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.map_qPochhammer",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.map_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.multipliable_qPochhammerInfC",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammerInf_multisection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammerInf_neg_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammerInf_shift",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammerInf_split_even_odd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammerInf_zero_left",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_mul_two",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_multisection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_neg_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_succ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_succ'",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.qPochhammer_zero_left",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.QPochhammer",
+          "decl": "LostNotebook.tprod_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.coeff_jtpSeries_coeff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.coeff_jtpSymmSeries_coeff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.coeff_negSubst",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.coeff_ramanujanPhi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.coeff_ramanujanPsi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.constantCoeff_ramanujanChi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.constantCoeff_ramanujanPhi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.constantCoeff_ramanujanPsi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.euler_odd_distinct",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.jacobi_cube_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.jacobi_triple_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.jacobi_triple_product_symm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.map_jacobiCubeSeries",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.map_ramanujanChi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.map_ramanujanPhi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.map_ramanujanPsi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_C",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_X",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_expand_two_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_negSubst",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_ramanujanChi",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.negSubst_ramanujanPhi_eq_prod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.ramanujanChi_mul_negSubst",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.ramanujanPhi_dissect_two",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.ramanujanPhi_eq_prod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.ramanujanPhi_mul_negSubst",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.ramanujanPsi_mul_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.ramanujanPsi_mul_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.sq_natAbs_gt_of_natAbs_gt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.triInt_gt_of_natAbs_gt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.triInt_neg_succ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.triInt_ofNat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.triInt_succ_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.triNat_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.triNat_strictMono",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.two_mul_triInt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RamanujanTheta",
+          "decl": "LostNotebook.two_mul_triNat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.coeff_rogersGSumTerm_eq_zero_of_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.coeff_rogersHSumTerm_eq_zero_of_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.constantCoeff_rogersG",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.constantCoeff_rogersGDenom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.constantCoeff_rogersH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.constantCoeff_rogersHDenom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.denom_mul_rogersG",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.denom_mul_rogersH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.hasSum_rogersGSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.hasSum_rogersHSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.isUnit_rogersG",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.isUnit_rogersGDenom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.isUnit_rogersH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.isUnit_rogersHDenom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.jacobi_triple_product_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.jtpPowExp_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.jtpPowExp_gt_of_natAbs_gt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.jtpPowExp_nonneg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_jtpPowSeries",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_rogersG",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_rogersGDenom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_rogersGSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_rogersH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_rogersHDenom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.map_rogersHSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersGDenom_mul_rogersHDenom_mul_eulerProdPow_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersGSum_eq_rogersG",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersG_eq_inv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersG_mul_denom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersG_mul_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersG_mul_eulerProd_eq_theta",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersG_mul_rogersH_mul_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersHSum_eq_rogersH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersH_eq_inv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersH_mul_denom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersH_mul_eulerProd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.Core.RogersRamanujan",
+          "decl": "LostNotebook.rogersH_mul_eulerProd_eq_theta",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.X_mul_ramanujanPsi_pow_eight",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.coeff_ofNat_powerSeries",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.constantCoeff_eisensteinP",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.constantCoeff_eisensteinQ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.constantCoeff_eisensteinR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.constantCoeff_sigmaGen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinP_cube_sub_three_PQ_add_two_R",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinP_mul_eisensteinQ_sub_eisensteinR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_cube_eisensteinR_sq_eq_sigma11",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_cube_sub_eisensteinR_sq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_mul_eisensteinR_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_sq_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_sq_mul_eisensteinR_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_sq_sub_eisensteinP_mul_eisensteinR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.eisensteinQ_sub_eisensteinP_sq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.five_Q_cube_add_four_R_sq_sub_eighteen_PQR_add_nine_P_sq_Q_sq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.intCast_mul_cancel_powerSeries",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.map_eisensteinP",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.map_eisensteinQ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.map_eisensteinR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.map_qDeriv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.map_sigmaGen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.mul_qDeriv3_sigma5_sub_tauGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.mul_sigma11_sub_tauGenFun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.powerSeries_eq_of_map_intCast_complex",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qDeriv_ofNat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qDeriv_ofNat_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_691_smul_E12_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_E10_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_E14_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_E2_eq_eisensteinP",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_E4_eq_eisensteinQ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_E6_eq_eisensteinR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_E8_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.qExpansion_normalizedDerivOfComplex",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.sigma11_sub_expand2_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.smul_eq_intCast_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.smul_eq_natCast_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.smul_eq_ofNat_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.tauGenFun_eq_qDeriv2_sigma7_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.three_Q_cube_add_two_R_sq_sub_five_PQR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.three_mul_qDeriv_eisensteinQ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.twelve_mul_qDeriv_eisensteinP",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.EisensteinIdentities",
+          "decl": "LostNotebook.two_mul_qDeriv_eisensteinR",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod11",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.partitionCount_eleven_mul_add_six_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_diff_eq_P",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_diff_eq_P_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_diff_eq_Q",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_diff_eq_Q_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_diff_eq_R_corrected",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_diff_eq_R_corrected_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_slip_eq9_8c_coeff1_discrepancy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_slip_eq9_8c_disproof",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.ramanujan_slip_eq9_8c_integral_disproof",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.tauGenFun_pow_five_eq_qDeriv_mod11",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod11",
+          "decl": "LostNotebook.PartitionTau.uOp_tauGenFun_pow_five_mod11",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.coeff_pow_eq_of_forall_coeff_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.coeff_scalePS",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.dissect_eulerProd_pow_four_mod5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod25",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_cyclotomic_prod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_dissect_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_dissect_five_prod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_pow_24_mod_25",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_pow_24_mod_5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_pow_prime_sq_zmod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.eulerProd_pow_prime_zmod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.expand_expand_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.map_dissectMat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.map_expand_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.mul_adjugate_dissectMat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.mul_sum_expand_eq_dissectMat_mulVec",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.partitionCount_25_mul_add_24_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.partitionCount_five_mul_add_four_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.prod_one_sub_primitiveRoot_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.prod_scalePS_eq_det_dissectMat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.qPochhammer_pow_prime_zmod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.ramanujan_most_beautiful_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.ramanujan_most_beautiful_identity_explicit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.scalePS_C",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.scalePS_X",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.scalePS_expand_of_pow_eq_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod5",
+          "decl": "LostNotebook.PartitionTau.scalePS_qPochhammerInf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_eulerProd_pow_six_mod7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod49_19",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod49_33",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod49_40",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod49_47",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod49_of_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.dissect_partitionGenFun_mod7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.eulerProd_dissect_seven",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.eulerProd_dissect_seven_relations",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.partitionCount_49_mul_add_19_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.partitionCount_49_mul_add_33_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.partitionCount_49_mul_add_40_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.partitionCount_49_mul_add_47_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.partitionCount_seven_mul_add_five_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.ramanujan_mod7_genfun",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.Mod7",
+          "decl": "LostNotebook.PartitionTau.ramanujan_mod7_genfun_explicit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.X_mul_eulerProdPow25_mul_partitionGenFun_zmod5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.X_mul_eulerProdPow5_pow5_mul_partitionGenFun_zmod25",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.dissect_2_1_tau_sub_sigma11_zmod176896",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.dissect_2_1_tau_sub_sigma11_zmod256",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.dissect_5_0_tauGenFun_zmod5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.dissect_7_0_tauGenFun_zmod7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.dissect_7_6_tauGenFun_zmod7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.eulerProd_pow_24_zmod25",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.eulerProd_pow_24_zmod5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.eulerProd_pow_25_zmod25",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.eulerProd_pow_prime_zmod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.odd_ramanujanTau_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_five_mul_mod_5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_cube_mul_sigma1_mod_16",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_cube_mul_sigma5_mod_32",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_mul_sigma1_mod_3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_mul_sigma1_mod_5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_mul_sigma3_mod_7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_mul_sigma9_mod_1050",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_mul_sigma9_mod_25",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_pow4_mul_sigma3_mod_168",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_pow5_mul_sigma1_mod_120",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_sigma11_mod_176896_of_odd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_sigma11_mod_256_of_odd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_sigma11_mod_691",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_sq_mul_sigma1_mod_9",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_modEq_sq_mul_sigma7_mod_27",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_mod_23_of_qnr",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_mod_7_of_qnr",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_seven_mul_add_six_mod_7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.ramanujanTau_seven_mul_mod_7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.tauGenFun_zmod11_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.tauGenFun_zmod23_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.tauGenFun_zmod25_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.tauGenFun_zmod2_eq_X_mul_psi_expand8",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.tauGenFun_zmod5_eq_qDeriv_sigma1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "LostNotebook.PartitionTau.TauCongruences",
+          "decl": "LostNotebook.tauGenFun_zmod7_eq_qDeriv_sigma3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "stderr": null
+    }
+  }
+}
