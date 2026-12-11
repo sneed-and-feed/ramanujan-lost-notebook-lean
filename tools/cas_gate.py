@@ -72,6 +72,27 @@ def _is_rational_square(val: Fraction) -> Optional[Fraction]:
     return None
 
 
+def _is_rational_cube(val: Fraction) -> Optional[Fraction]:
+    if val == 0:
+        return Fraction(0)
+    sgn = -1 if val < 0 else 1
+    an = abs(val.numerator)
+    ad = val.denominator
+    rn = round(an ** (1.0 / 3.0))
+    while (rn + 1) ** 3 <= an:
+        rn += 1
+    while rn > 0 and rn ** 3 > an:
+        rn -= 1
+    rd = round(ad ** (1.0 / 3.0))
+    while (rd + 1) ** 3 <= ad:
+        rd += 1
+    while rd > 0 and rd ** 3 > ad:
+        rd -= 1
+    if rn ** 3 == an and rd ** 3 == ad:
+        return Fraction(sgn * rn, rd)
+    return None
+
+
 class QSeries:
     """Exact truncated Puiseux/Laurent series over Q: sum_{e < prec} c_e * q^e + O(q^prec)."""
 
@@ -282,6 +303,66 @@ class QSeries:
                     out[exp] = yk * root_c0
         return QSeries(out, out_prec)
 
+    def cbrt(self) -> "QSeries":
+        lt = self.leading_term()
+        if lt is None:
+            return QSeries({}, self.prec / 3)
+        e0, c0 = lt
+        root_c0 = _is_rational_cube(c0)
+        if root_c0 is None:
+            raise ExactSeriesUnsupported(
+                f"Leading coefficient {c0} is not a rational cube; use mpmath fallback"
+            )
+        rel_prec = self.prec - e0
+        if rel_prec <= 0:
+            raise ExactSeriesUnsupported("Insufficient precision for cbrt")
+
+        t_terms: Dict[Fraction, Fraction] = {}
+        denom = 1
+        for e, c in self.terms.items():
+            if e == e0:
+                continue
+            de = e - e0
+            if de < rel_prec:
+                t_terms[de] = c / c0
+                denom = _lcm(denom, de.denominator)
+
+        if not t_terms:
+            return QSeries({e0 / 3: root_c0}, self.prec - 2 * e0 / 3)
+
+        max_k = math.ceil(rel_prec * denom)
+        t_map: Dict[int, Fraction] = {
+            int(de * denom): coeff for de, coeff in t_terms.items() if int(de * denom) < max_k
+        }
+        y: List[Fraction] = [Fraction(0)] * max_k
+        y2: List[Fraction] = [Fraction(0)] * max_k
+        y[0] = Fraction(1)
+        y2[0] = Fraction(1)
+        third = Fraction(1, 3)
+        for k in range(1, max_k):
+            conv3 = Fraction(0)
+            for i in range(1, k):
+                yi = y[i]
+                if yi != 0 and y2[k - i] != 0:
+                    conv3 += yi * y2[k - i]
+            conv2 = Fraction(0)
+            for j in range(1, k):
+                yj = y[j]
+                if yj != 0 and y[k - j] != 0:
+                    conv2 += yj * y[k - j]
+            yk = (t_map.get(k, Fraction(0)) - conv2 - conv3) * third
+            y[k] = yk
+            y2[k] = 2 * yk + conv2
+
+        out_prec = self.prec - 2 * e0 / 3
+        out: Dict[Fraction, Fraction] = {}
+        for k, yk in enumerate(y):
+            if yk != 0:
+                exp = e0 / 3 + Fraction(k, denom)
+                if exp < out_prec:
+                    out[exp] = yk * root_c0
+        return QSeries(out, out_prec)
+
     def __pow__(self, exponent: Any) -> "QSeries":
         if isinstance(exponent, QSeries):
             if len(exponent.terms) == 0:
@@ -335,6 +416,9 @@ class QSeries:
 
         if exp_f.denominator == 2:
             return self.sqrt() ** int(exp_f.numerator)
+
+        if exp_f.denominator == 3:
+            return self.cbrt() ** int(exp_f.numerator)
 
         raise ExactSeriesUnsupported(f"Fractional power {exp_f} on non-monomial series")
 
@@ -1715,6 +1799,197 @@ class QSeriesContext:
         self._cache[cache_key] = res
         return res
 
+    # ------------------------------------------------------------------
+    # Wave 3: Partial theta, generalized f_a(q), bilateral 1_psi_1, Lambert sums
+    # ------------------------------------------------------------------
+
+    def fa_mock(self, a: Any, z: Any) -> QSeries:
+        """Book p. 2 generalized 3rd-order family:
+        f_a(z) = 1 + sum_{n>=1} z^(n^2) / prod_{k=1}^n (1 + a*z^k + z^(2k)).
+        """
+        a_s = self._to_series(a)
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("fa_mock requires positive valuation in z")
+        cache_key = ("fa_mock", self._key(a_s), self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            zn = z_s ** n
+            den = den * (one + a_s * zn + zn * zn)
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def fa_prod_inf(self, a: Any, z: Any) -> QSeries:
+        """Infinite quadratic product prod_{k>=1} (1 + a*z^k + z^(2k))."""
+        a_s = self._to_series(a)
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("fa_prod_inf requires positive valuation in z")
+        cache_key = ("fa_prod_inf", self._key(a_s), self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        k = 1
+        while True:
+            zk = z_s ** k
+            term = a_s * zk + zk * zk
+            if term.valuation() >= self.prec:
+                break
+            res = res * (one + term)
+            k += 1
+        self._cache[cache_key] = res
+        return res
+
+    def partial_theta(self, c_quad: Any, c_lin: Any, a: Any = 1, z: Any = None) -> QSeries:
+        """Unilateral partial theta series:
+        sum_{n>=0} a^n * z^(c_quad*n(n-1)/2 + c_lin*n).
+        """
+        cq = int(c_quad)
+        cl = int(c_lin)
+        if cq <= 0:
+            raise ValueError("partial_theta requires c_quad > 0")
+        a_s = self._to_series(a)
+        z_s = self.q if z is None else self._to_series(z)
+        vz = z_s.valuation()
+        va = a_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("partial_theta requires positive valuation in z")
+        res = QSeries.const(1, self.prec)
+        cur_a = QSeries.const(1, self.prec)
+        n = 1
+        while True:
+            exp = cq * n * (n - 1) // 2 + cl * n
+            cur_a = cur_a * a_s
+            if va * n + vz * exp >= self.prec:
+                break
+            res = res + cur_a * (z_s ** exp)
+            n += 1
+        return res
+
+    def lambert_sum(
+        self,
+        num_step: Any,
+        num_r: Any,
+        den_step: Any,
+        den_r: Any,
+        a_den: Any = 1,
+        z: Any = None,
+        sgn: Any = 1,
+    ) -> QSeries:
+        """Generalized arithmetic-progression Lambert series:
+        sum_{n>=0} sgn^n * z^(num_step*n + num_r) / (1 - a_den * z^(den_step*n + den_r)).
+        """
+        ns = int(num_step)
+        nr = int(num_r)
+        ds = int(den_step)
+        dr = int(den_r)
+        sg = int(sgn)
+        if ns <= 0 or ds <= 0 or dr <= 0:
+            raise ValueError("lambert_sum requires num_step > 0, den_step > 0, den_r > 0")
+        a_s = self._to_series(a_den)
+        z_s = self.q if z is None else self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("lambert_sum requires positive valuation in z")
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        n = 0
+        while True:
+            ne = ns * n + nr
+            if vz * ne >= self.prec:
+                break
+            de = ds * n + dr
+            sign_f = Fraction(-1) if (sg < 0 and (n & 1)) else Fraction(1)
+            res = res + sign_f * (z_s ** ne) / (one - a_s * (z_s ** de))
+            n += 1
+        return res
+
+    def bilat_1psi1(self, a: Any, b: Any, q_base: Any, z: Any) -> QSeries:
+        """Ramanujan's bilateral _1 psi_1 summation:
+        sum_{n=-inf}^{inf} (a; q)_n / (b; q)_n * z^n.
+        """
+        a_s = self._to_series(a)
+        b_s = self._to_series(b)
+        qb = self._to_series(q_base)
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        w_neg = b_s / (a_s * z_s)
+        vw = w_neg.valuation()
+        if vz <= 0 or vw <= 0:
+            raise ExactSeriesUnsupported("bilat_1psi1 requires v(z) > 0 and v(b/(a*z)) > 0")
+        one = QSeries.const(1, self.prec)
+        res = one
+        num = one
+        den = one
+        a_cur = a_s
+        b_cur = b_s
+        z_pow = one
+        while True:
+            z_pow = z_pow * z_s
+            num = num * (one - a_cur)
+            den = den * (one - b_cur)
+            a_cur = a_cur * qb
+            b_cur = b_cur * qb
+            if not num.terms:
+                break
+            if z_pow.valuation() + num.valuation() - den.valuation() >= self.prec:
+                break
+            res = res + z_pow * num / den
+        qa = qb / a_s
+        qb_inv = qb / b_s
+        num = one
+        den = one
+        w_pow = one
+        while True:
+            w_pow = w_pow * w_neg
+            num = num * (one - qb_inv)
+            den = den * (one - qa)
+            qb_inv = qb_inv * qb
+            qa = qa * qb
+            if not num.terms:
+                break
+            if w_pow.valuation() + num.valuation() - den.valuation() >= self.prec:
+                break
+            res = res + w_pow * num / den
+        return res
+
+    def partial_prod_diff(self, a: Any, q_pow: Any, inv: Any = 0) -> QSeries:
+        """Partial-product tail sum (Book p. 14 Uchimura/divisor Lambert identity):
+        inv == 0: sum_{n>=0} ((a; q_pow)_inf - (a; q_pow)_n)
+        inv != 0: sum_{n>=0} (1/(a; q_pow)_inf - 1/(a; q_pow)_n).
+        """
+        a_s = self._to_series(a)
+        q_s = self._to_series(q_pow)
+        if q_s.valuation() <= 0:
+            raise ExactSeriesUnsupported("partial_prod_diff requires positive valuation in q_pow")
+        inv_flag = int(inv) != 0
+        one = QSeries.const(1, self.prec)
+        prod_inf = self.qpoch_inf(a_s, q_s)
+        target = prod_inf.inverse() if inv_flag else prod_inf
+        res = QSeries.const(0, self.prec)
+        cur_p = one
+        cur_a = a_s
+        while True:
+            term = target - (cur_p.inverse() if inv_flag else cur_p)
+            if not term.terms or term.valuation() >= self.prec:
+                break
+            res = res + term
+            if cur_a.valuation() >= self.prec:
+                break
+            cur_p = cur_p * (one - cur_a)
+            cur_a = cur_a * q_s
+        return res
+
     def env(self) -> Dict[str, Any]:
         return {
             "q": self.q,
@@ -1793,6 +2068,13 @@ class QSeriesContext:
             "psi10": self.psi10,
             "X10": self.X10,
             "chi10": self.chi10,
+            # Wave 3 partial theta, f_a(q), bilateral 1_psi_1, Lambert sums
+            "fa_mock": self.fa_mock,
+            "fa_prod_inf": self.fa_prod_inf,
+            "partial_theta": self.partial_theta,
+            "lambert_sum": self.lambert_sum,
+            "bilat_1psi1": self.bilat_1psi1,
+            "partial_prod_diff": self.partial_prod_diff,
         }
 
 
@@ -2654,6 +2936,143 @@ class MpmathContext:
             n += 1
         return res
 
+    # --- Wave 3 primitives (mpmath) ---
+
+    def fa_mock(self, a: Any, z: Any) -> Any:
+        av = self._num(a)
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            zn = zv ** n
+            den *= 1 + av * zn + zn * zn
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def fa_prod_inf(self, a: Any, z: Any) -> Any:
+        av = self._num(a)
+        zv = self._num(z)
+        res = mp.mpf(1)
+        k = 1
+        while k < 20000:
+            zk = zv ** k
+            delta = av * zk + zk * zk
+            if abs(delta) < self.eps:
+                break
+            res *= 1 + delta
+            k += 1
+        return res
+
+    def partial_theta(self, c_quad: Any, c_lin: Any, a: Any = 1, z: Any = None) -> Any:
+        cq = int(round(float(c_quad)))
+        cl = int(round(float(c_lin)))
+        av = self._num(a)
+        zv = self.q if z is None else self._num(z)
+        res = mp.mpf(1)
+        cur_a = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            exp = cq * n * (n - 1) // 2 + cl * n
+            cur_a *= av
+            term = cur_a * (zv ** exp)
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def lambert_sum(
+        self,
+        num_step: Any,
+        num_r: Any,
+        den_step: Any,
+        den_r: Any,
+        a_den: Any = 1,
+        z: Any = None,
+        sgn: Any = 1,
+    ) -> Any:
+        ns = int(round(float(num_step)))
+        nr = int(round(float(num_r)))
+        ds = int(round(float(den_step)))
+        dr = int(round(float(den_r)))
+        sg = int(round(float(sgn)))
+        av = self._num(a_den)
+        zv = self.q if z is None else self._num(z)
+        res = mp.mpf(0)
+        n = 0
+        while n < 20000:
+            ne = ns * n + nr
+            de = ds * n + dr
+            sign_f = -1 if (sg < 0 and (n & 1)) else 1
+            term = sign_f * (zv ** ne) / (1 - av * (zv ** de))
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def bilat_1psi1(self, a: Any, b: Any, q_base: Any, z: Any) -> Any:
+        av = self._num(a)
+        bv = self._num(b)
+        qb = self._num(q_base)
+        zv = self._num(z)
+        res = mp.mpf(1)
+        num = mp.mpf(1)
+        den = mp.mpf(1)
+        a_cur = av
+        b_cur = bv
+        z_pow = mp.mpf(1)
+        for n in range(1, 20000):
+            z_pow *= zv
+            num *= 1 - a_cur
+            den *= 1 - b_cur
+            a_cur *= qb
+            b_cur *= qb
+            term = z_pow * num / den
+            res += term
+            if abs(term) < self.eps:
+                break
+        w_neg = bv / (av * zv)
+        qa = qb / av
+        qb_inv = qb / bv
+        num = mp.mpf(1)
+        den = mp.mpf(1)
+        w_pow = mp.mpf(1)
+        for m in range(1, 20000):
+            w_pow *= w_neg
+            num *= 1 - qb_inv
+            den *= 1 - qa
+            qb_inv *= qb
+            qa *= qb
+            term = w_pow * num / den
+            res += term
+            if abs(term) < self.eps:
+                break
+        return res
+
+    def partial_prod_diff(self, a: Any, q_pow: Any, inv: Any = 0) -> Any:
+        av = self._num(a)
+        qv = self._num(q_pow)
+        inv_flag = int(round(float(inv))) != 0
+        prod_inf = self.qpoch_inf(av, qv)
+        target = (1 / prod_inf) if inv_flag else prod_inf
+        res = mp.mpf(0)
+        cur_p = mp.mpf(1)
+        cur_a = av
+        for n in range(20000):
+            term = target - ((1 / cur_p) if inv_flag else cur_p)
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            cur_p *= 1 - cur_a
+            cur_a *= qv
+        return res
+
     def env(self) -> Dict[str, Any]:
         return {
             "q": self.q,
@@ -2730,6 +3149,13 @@ class MpmathContext:
             "psi10": self.psi10,
             "X10": self.X10,
             "chi10": self.chi10,
+            # Wave 3 partial theta, f_a(q), bilateral 1_psi_1, Lambert sums
+            "fa_mock": self.fa_mock,
+            "fa_prod_inf": self.fa_prod_inf,
+            "partial_theta": self.partial_theta,
+            "lambert_sum": self.lambert_sum,
+            "bilat_1psi1": self.bilat_1psi1,
+            "partial_prod_diff": self.partial_prod_diff,
         }
 
 
