@@ -53,6 +53,10 @@ PUBLIC_DECL_RE = re.compile(
     r"^\s*(?:(?:protected|noncomputable|nonrec)\s+)*(theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_'.]*)",
     re.MULTILINE,
 )
+NON_THEOREM_DECL_RE = re.compile(
+    r"^\s*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*(def|abbrev|structure|inductive|class|instance|opaque|axiom)\b",
+    re.MULTILINE,
+)
 
 
 @dataclass
@@ -357,6 +361,8 @@ def _find_next_decl(stripped_lines: list[str], start_line_1based: int, max_looka
         m = PUBLIC_DECL_RE.match(line)
         if m:
             return m.group(2)
+        if NON_THEOREM_DECL_RE.match(line):
+            return None
     return None
 
 
@@ -398,6 +404,37 @@ def audit_catalog_traceability(repo_root: Path, lean_files: list[Path]) -> dict[
             assoc_decl = _find_next_decl(stripped_lines, line_idx)
             if assoc_decl:
                 tagged_decls_in_file.add(assoc_decl)
+            else:
+                for cid in ids:
+                    entry = catalog_index.get(cid)
+                    reason = (
+                        f"Catalog ID '{cid}' is not attached to a public theorem/lemma "
+                        "(do not tag unproved `def ... : Prop` statements with `Catalog ID:`)"
+                    )
+                    tag_records.append(
+                        CatalogTagRecord(
+                            file=rel,
+                            line=line_idx,
+                            catalog_id=cid,
+                            associated_decl=None,
+                            found_in_catalog=entry is not None,
+                            catalog_status=entry["status"] if entry else None,
+                            catalog_source=entry["source"] if entry else None,
+                            passed=False,
+                            reason=reason,
+                        )
+                    )
+                    violations.append(
+                        {
+                            "type": "CATALOG_TAG_NOT_ON_THEOREM",
+                            "file": rel,
+                            "line": line_idx,
+                            "catalog_id": cid,
+                            "associated_decl": None,
+                            "message": reason,
+                        }
+                    )
+                continue
 
             for cid in ids:
                 entry = catalog_index.get(cid)

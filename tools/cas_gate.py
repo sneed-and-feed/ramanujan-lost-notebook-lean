@@ -687,6 +687,1034 @@ class QSeriesContext:
             raise ExactSeriesUnsupported(f"sqrt({val}) is irrational; use mpmath fallback")
         return QSeries.const(r, self.prec)
 
+    # ------------------------------------------------------------------
+    # Wave 2B: Exact formal q-continued fractions & false theta series
+    # ------------------------------------------------------------------
+
+    def qcf_eval(self, a_terms: Any, b_terms: Any) -> QSeries:
+        """Finite-depth continued fraction a_0 / (b_0 + a_1 / (b_1 + ... + a_{m-1}/b_{m-1}))."""
+        if not isinstance(a_terms, (list, tuple)) or not isinstance(b_terms, (list, tuple)):
+            raise ValueError("qcf_eval expects list/tuple arguments (a_terms, b_terms)")
+        if len(a_terms) == 0 or len(a_terms) != len(b_terms):
+            raise ValueError("qcf_eval requires equal-length non-empty a_terms and b_terms")
+        a_s = [self._to_series(x) for x in a_terms]
+        b_s = [self._to_series(x) for x in b_terms]
+        c = b_s[-1]
+        for k in range(len(a_s) - 1, 0, -1):
+            c = b_s[k - 1] + a_s[k] / c
+        return a_s[0] / c
+
+    def _qcf_from_numerators(self, a_list: List[QSeries]) -> QSeries:
+        """Evaluate 1 / (1 + a_1 / (1 + a_2 / ... + a_M / 1)) via backward convergents."""
+        one = QSeries.const(1, self.prec)
+        c = one
+        for k in range(len(a_list) - 1, -1, -1):
+            c = one + a_list[k] / c
+        return c.inverse()
+
+    def qcf_rr(self, z: Any) -> QSeries:
+        """Normalized Rogers-Ramanujan CF: 1 / (1 + z / (1 + z^2 / (1 + z^3 / ...)))."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("qcf_rr requires positive valuation in z")
+        cache_key = ("qcf_rr", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        m = 1
+        while vz * (m + 1) * (m + 2) // 2 < self.prec + 2:
+            m += 1
+        one = QSeries.const(1, self.prec)
+        c = one
+        for k in range(m, 0, -1):
+            c = one + (z_s ** k) / c
+        res = c.inverse()
+        self._cache[cache_key] = res
+        return res
+
+    def qcf_cubic(self, z: Any) -> QSeries:
+        """Normalized Ramanujan cubic CF: 1 / (1 + (z+z^2) / (1 + (z^2+z^4) / ...))."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("qcf_cubic requires positive valuation in z")
+        cache_key = ("qcf_cubic", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        m = 1
+        while vz * (m + 1) * (m + 2) // 2 < self.prec + 2:
+            m += 1
+        one = QSeries.const(1, self.prec)
+        c = one
+        for k in range(m, 0, -1):
+            zk = z_s ** k
+            c = one + (zk + zk * zk) / c
+        res = c.inverse()
+        self._cache[cache_key] = res
+        return res
+
+    def qcf_gg(self, z: Any) -> QSeries:
+        """Normalized Ramanujan-Gollnitz-Gordon CF: 1 / (1 + z + z^2 / (1 + z^3 + z^4 / ...))."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("qcf_gg requires positive valuation in z")
+        cache_key = ("qcf_gg", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        m = 1
+        while vz * m * (m + 1) < self.prec + 2 or vz * (2 * m + 1) < self.prec + 2:
+            m += 1
+        one = QSeries.const(1, self.prec)
+        c = one + (z_s ** (2 * m + 1))
+        for k in range(m, 0, -1):
+            c = one + (z_s ** (2 * k - 1)) + (z_s ** (2 * k)) / c
+        res = c.inverse()
+        self._cache[cache_key] = res
+        return res
+
+    def qcf_p44(self, a: Any, b: Any, z: Any) -> QSeries:
+        """Book p. 44 master CF: odd k -> z^(2k) + a*z^k; even k -> z^(2k) + b*z^k."""
+        a_s = self._to_series(a)
+        b_s = self._to_series(b)
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("qcf_p44 requires positive valuation in z")
+        cache_key = ("qcf_p44", self._key(a_s), self._key(b_s), self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        nums: List[QSeries] = []
+        cum_v = Fraction(0)
+        k = 1
+        while cum_v < self.prec + 2:
+            zk = z_s ** k
+            ak = zk * zk + (a_s if (k & 1) else b_s) * zk
+            if not ak.terms:
+                break
+            vk = ak.valuation()
+            if vk <= 0:
+                raise ExactSeriesUnsupported(f"qcf_p44 numerator at k={k} has non-positive valuation {vk}")
+            nums.append(ak)
+            cum_v += vk
+            k += 1
+        res = self._qcf_from_numerators(nums)
+        self._cache[cache_key] = res
+        return res
+
+    def qcf_alt(self, a: Any, b: Any, z: Any) -> QSeries:
+        """Book p. 42/54 alternating CF: 1 / (1 + a*z / (1 + b*z / (1 + a*z^2 / (1 + b*z^2 / ...))))."""
+        a_s = self._to_series(a)
+        b_s = self._to_series(b)
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("qcf_alt requires positive valuation in z")
+        cache_key = ("qcf_alt", self._key(a_s), self._key(b_s), self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        nums: List[QSeries] = []
+        cum_v = Fraction(0)
+        k = 1
+        while cum_v < self.prec + 2:
+            j = (k + 1) // 2
+            ak = (a_s if (k & 1) else b_s) * (z_s ** j)
+            if not ak.terms:
+                break
+            vk = ak.valuation()
+            if vk <= 0:
+                raise ExactSeriesUnsupported(f"qcf_alt numerator at k={k} has non-positive valuation {vk}")
+            nums.append(ak)
+            cum_v += vk
+            k += 1
+        res = self._qcf_from_numerators(nums)
+        self._cache[cache_key] = res
+        return res
+
+    def qcf_eisenstein(self, a: Any, b: Any, z: Any) -> QSeries:
+        """Book p. 43/44 Eisenstein-Heine CF: odd k -> a*z^k; even k -> a*z^k + b*z^(k/2)."""
+        a_s = self._to_series(a)
+        b_s = self._to_series(b)
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("qcf_eisenstein requires positive valuation in z")
+        cache_key = ("qcf_eisenstein", self._key(a_s), self._key(b_s), self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        nums: List[QSeries] = []
+        cum_v = Fraction(0)
+        k = 1
+        while cum_v < self.prec + 2:
+            if k & 1:
+                ak = a_s * (z_s ** k)
+            else:
+                ak = a_s * (z_s ** k) + b_s * (z_s ** (k // 2))
+            if not ak.terms:
+                break
+            vk = ak.valuation()
+            if vk <= 0:
+                raise ExactSeriesUnsupported(
+                    f"qcf_eisenstein numerator at k={k} has non-positive valuation {vk}"
+                )
+            nums.append(ak)
+            cum_v += vk
+            k += 1
+        res = self._qcf_from_numerators(nums)
+        self._cache[cache_key] = res
+        return res
+
+    def false_theta(self, a: Any, b: Any) -> QSeries:
+        """Rogers false theta function: sum_{n>=0} a^(n(n+1)/2) b^(n(n-1)/2) - sum_{n>=1} a^(n(n-1)/2) b^(n(n+1)/2)."""
+        a_s = self._to_series(a)
+        b_s = self._to_series(b)
+        va = a_s.valuation()
+        vb = b_s.valuation()
+        if va + vb <= 0:
+            raise ExactSeriesUnsupported("false_theta requires v(a) + v(b) > 0")
+        res = QSeries.const(1, self.prec)
+        n = 1
+        while True:
+            t1 = n * (n + 1) // 2
+            t2 = n * (n - 1) // 2
+            v_pos = va * t1 + vb * t2
+            v_neg = va * t2 + vb * t1
+            if v_pos >= self.prec and v_neg >= self.prec:
+                break
+            if v_pos < self.prec:
+                res = res + (a_s ** t1) * (b_s ** t2)
+            if v_neg < self.prec:
+                res = res - (a_s ** t2) * (b_s ** t1)
+            n += 1
+        return res
+
+    # ------------------------------------------------------------------
+    # Wave 2A: Basic hypergeometric, Appell-Lerch, and Mock Theta functions
+    # ------------------------------------------------------------------
+
+    def _parse_poch_params(self, params: Any, q_base: QSeries) -> List[Tuple[QSeries, QSeries]]:
+        if not isinstance(params, (list, tuple)):
+            raise ValueError("qhyper parameter lists must be lists or tuples")
+        out: List[Tuple[QSeries, QSeries]] = []
+        for item in params:
+            if isinstance(item, (list, tuple)) and len(item) == 2:
+                out.append((self._to_series(item[0]), self._to_series(item[1])))
+            else:
+                out.append((self._to_series(item), q_base))
+        return out
+
+    def qhyper(self, a_list: Any, b_list: Any, q_base: Any, z: Any, w: Any = 1) -> QSeries:
+        """Generic basic hypergeometric series:
+        sum_{n>=0} [prod (a_i; q_i)_n / prod (b_j; r_j)_n] * z^n * w^(n(n-1)/2).
+        Elements of a_list/b_list are either `val` (using q_base) or `(val, base)`.
+        """
+        qb = self._to_series(q_base)
+        z_s = self._to_series(z)
+        w_s = self._to_series(w)
+        vz = z_s.valuation()
+        vw = w_s.valuation()
+        if vw < 0 or (vw == 0 and vz <= 0):
+            raise ExactSeriesUnsupported("qhyper requires w valuation > 0 or (w val == 0 and z val > 0)")
+        a_pairs = self._parse_poch_params(a_list, qb)
+        b_pairs = self._parse_poch_params(b_list, qb)
+        one = QSeries.const(1, self.prec)
+        res = one
+        num = one
+        den = one
+        cur_pow = one
+        cur_w = one
+        a_cur = [p[0] for p in a_pairs]
+        b_cur = [p[0] for p in b_pairs]
+        n = 0
+        while True:
+            cur_pow = cur_pow * z_s * cur_w
+            cur_w = cur_w * w_s
+            for i, (_, qi) in enumerate(a_pairs):
+                num = num * (one - a_cur[i])
+                a_cur[i] = a_cur[i] * qi
+            for j, (_, rj) in enumerate(b_pairs):
+                den = den * (one - b_cur[j])
+                b_cur[j] = b_cur[j] * rj
+            n += 1
+            if not num.terms:
+                break
+            if cur_pow.valuation() + num.valuation() - den.valuation() >= self.prec:
+                break
+            res = res + cur_pow * num / den
+        return res
+
+    def appell_sum(
+        self, c_quad: Any, c_lin: Any, a_den: Any, b_den: Any, z: Any = None, sgn: Any = 1
+    ) -> QSeries:
+        """Bilateral Appell-Lerch / Lambert sum:
+        sum_{n=-inf}^{inf} sgn^n * z^(c_quad*n(n-1)/2 + c_lin*n) / (1 - a_den * z^(b_den*n)).
+        """
+        cq = int(c_quad)
+        cl = int(c_lin)
+        bd = int(b_den)
+        sg = int(sgn)
+        if cq <= 0 or bd <= 0:
+            raise ValueError("appell_sum requires c_quad > 0 and b_den > 0")
+        z_s = self.q if z is None else self._to_series(z)
+        a_s = self._to_series(a_den)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("appell_sum requires positive valuation in z")
+        one = QSeries.const(1, self.prec)
+        # n = 0 term
+        res = (one - a_s).inverse()
+        # n >= 1 terms
+        n = 1
+        while True:
+            exp_p = cq * n * (n - 1) // 2 + cl * n
+            if vz * exp_p >= self.prec:
+                break
+            sign_f = Fraction(-1) if (sg < 0 and (n & 1)) else Fraction(1)
+            den_p = one - a_s * (z_s ** (bd * n))
+            res = res + sign_f * (z_s ** exp_p) / den_p
+            n += 1
+        # n = -m (m >= 1): z^(cq*m(m+1)/2 - cl*m) / (1 - a * z^(-bd*m))
+        #                = -a^{-1} * z^(cq*m(m+1)/2 + (bd - cl)*m) / (1 - a^{-1} * z^(bd*m))
+        inv_a = a_s.inverse()
+        va_inv = inv_a.valuation()
+        m = 1
+        while True:
+            exp_m = cq * m * (m + 1) // 2 + (bd - cl) * m
+            if va_inv + vz * exp_m >= self.prec:
+                break
+            sign_f = Fraction(-1) if (sg < 0 and (m & 1)) else Fraction(1)
+            den_m = one - inv_a * (z_s ** (bd * m))
+            res = res - sign_f * inv_a * (z_s ** exp_m) / den_m
+            m += 1
+        return res
+
+    def omega_diff(self, fn: Any, z: Any, shift: Any = 0) -> QSeries:
+        """Exact cube-root-of-unity difference:
+        (w^shift * fn(w * z) - w^(2*shift) * fn(w^2 * z)) / (w - w^2),
+        where w = exp(2*pi*i/3) and z is a monomial c * q^e with e > 0.
+        """
+        if not callable(fn):
+            raise ValueError("omega_diff first argument must be a callable q-series primitive")
+        z_s = self._to_series(z)
+        if len(z_s.terms) != 1:
+            raise ExactSeriesUnsupported("omega_diff requires monomial z = c * q^e")
+        (ez, cz), = z_s.terms.items()
+        if ez <= 0:
+            raise ExactSeriesUnsupported("omega_diff requires positive valuation in z")
+        s_i = int(shift)
+        if ez >= 1:
+            base_series = fn(self.q)
+        else:
+            sub_prec = math.ceil(self.prec / ez) + 4
+            sub_ctx = QSeriesContext(sub_prec)
+            sub_fn = getattr(sub_ctx, fn.__name__)
+            base_series = sub_fn(sub_ctx.q)
+        out: Dict[Fraction, Fraction] = {}
+        for e, coeff in base_series.terms.items():
+            if e.denominator != 1:
+                raise ExactSeriesUnsupported("omega_diff requires integer-exponent base series")
+            n = int(e.numerator)
+            ne = ez * n
+            if ne >= self.prec:
+                continue
+            r = (n + s_i) % 3
+            if r == 1:
+                out[ne] = coeff * (cz ** n)
+            elif r == 2:
+                out[ne] = -coeff * (cz ** n)
+        return QSeries(out, self.prec)
+
+    # --- 3rd-order mock theta functions (Last Letter pp. 129-130 & Watson/LN pp. 15, 17, 31) ---
+
+    def f3(self, z: Any) -> QSeries:
+        """3rd-order f(q) = sum_{n>=0} q^(n^2) / (-q; q)_n^2."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("f3 requires positive valuation")
+        cache_key = ("f3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            f = one + (z_s ** n)
+            den = den * f * f
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def phi3(self, z: Any) -> QSeries:
+        """3rd-order phi(q) = sum_{n>=0} q^(n^2) / (-q^2; q^2)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("phi3 requires positive valuation")
+        cache_key = ("phi3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        z2 = z_s * z_s
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            den = den * (one + (z2 ** n))
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def psi3(self, z: Any) -> QSeries:
+        """3rd-order psi(q) = sum_{n>=1} q^(n^2) / (q; q^2)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("psi3 requires positive valuation")
+        cache_key = ("psi3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            den = den * (one - (z_s ** (2 * n - 1)))
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def chi3(self, z: Any) -> QSeries:
+        """3rd-order chi(q) = sum_{n>=0} q^(n^2) / prod_{k=1}^n (1 - q^k + q^(2k))."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("chi3 requires positive valuation")
+        cache_key = ("chi3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            zn = z_s ** n
+            den = den * (one - zn + zn * zn)
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def omega3(self, z: Any) -> QSeries:
+        """3rd-order omega(q) = sum_{n>=0} q^(2n(n+1)) / (q; q^2)_{n+1}^2."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("omega3 requires positive valuation")
+        cache_key = ("omega3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 0
+        while vz * (2 * n * (n + 1)) < self.prec:
+            f = one - (z_s ** (2 * n + 1))
+            den = den * f * f
+            res = res + (z_s ** (2 * n * (n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def nu3(self, z: Any) -> QSeries:
+        """3rd-order nu(q) = sum_{n>=0} q^(n(n+1)) / (-q; q^2)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("nu3 requires positive valuation")
+        cache_key = ("nu3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 0
+        while vz * (n * (n + 1)) < self.prec:
+            den = den * (one + (z_s ** (2 * n + 1)))
+            res = res + (z_s ** (n * (n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def rho3(self, z: Any) -> QSeries:
+        """3rd-order rho(q) = sum_{n>=0} q^(2n(n+1)) / prod_{k=0}^n (1 + q^(2k+1) + q^(4k+2))."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("rho3 requires positive valuation")
+        cache_key = ("rho3", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 0
+        while vz * (2 * n * (n + 1)) < self.prec:
+            u = z_s ** (2 * n + 1)
+            den = den * (one + u + u * u)
+            res = res + (z_s ** (2 * n * (n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    # --- 5th-order mock theta functions (Last Letter pp. 130-131 & LN pp. 18-25) ---
+
+    def f0_5(self, z: Any) -> QSeries:
+        """5th-order f_0(q) = sum_{n>=0} q^(n^2) / (-q; q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("f0_5 requires positive valuation")
+        cache_key = ("f0_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            den = den * (one + (z_s ** n))
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def phi0_5(self, z: Any) -> QSeries:
+        """5th-order phi_0(q) = sum_{n>=0} q^(n^2) (-q; q^2)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("phi0_5 requires positive valuation")
+        cache_key = ("phi0_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        prod = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            prod = prod * (one + (z_s ** (2 * n - 1)))
+            res = res + (z_s ** (n * n)) * prod
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def psi0_5(self, z: Any) -> QSeries:
+        """5th-order psi_0(q) = sum_{n>=0} q^((n+1)(n+2)/2) (-q; q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("psi0_5 requires positive valuation")
+        cache_key = ("psi0_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        prod = one
+        n = 0
+        while vz * ((n + 1) * (n + 2) // 2) < self.prec:
+            if n > 0:
+                prod = prod * (one + (z_s ** n))
+            res = res + (z_s ** ((n + 1) * (n + 2) // 2)) * prod
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def F0_5(self, z: Any) -> QSeries:
+        """5th-order F_0(q) = sum_{n>=0} q^(2n^2) / (q; q^2)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("F0_5 requires positive valuation")
+        cache_key = ("F0_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (2 * n * n) < self.prec:
+            den = den * (one - (z_s ** (2 * n - 1)))
+            res = res + (z_s ** (2 * n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def chi0_5(self, z: Any) -> QSeries:
+        """5th-order chi_0(q) = sum_{n>=0} q^n / (q^(n+1); q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("chi0_5 requires positive valuation")
+        cache_key = ("chi0_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        res = QSeries.const(1, self.prec)
+        n = 1
+        while vz * n < self.prec:
+            res = res + (z_s ** n) / self.qpoch(z_s ** (n + 1), z_s, n)
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def f1_5(self, z: Any) -> QSeries:
+        """5th-order f_1(q) = sum_{n>=0} q^(n(n+1)) / (-q; q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("f1_5 requires positive valuation")
+        cache_key = ("f1_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * (n + 1)) < self.prec:
+            den = den * (one + (z_s ** n))
+            res = res + (z_s ** (n * (n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def phi1_5(self, z: Any) -> QSeries:
+        """5th-order phi_1(q) = sum_{n>=0} q^((n+1)^2) (-q; q^2)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("phi1_5 requires positive valuation")
+        cache_key = ("phi1_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        prod = one
+        n = 0
+        while vz * ((n + 1) * (n + 1)) < self.prec:
+            if n > 0:
+                prod = prod * (one + (z_s ** (2 * n - 1)))
+            res = res + (z_s ** ((n + 1) * (n + 1))) * prod
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def psi1_5(self, z: Any) -> QSeries:
+        """5th-order psi_1(q) = sum_{n>=0} q^(n(n+1)/2) (-q; q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("psi1_5 requires positive valuation")
+        cache_key = ("psi1_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        prod = one
+        n = 0
+        while vz * (n * (n + 1) // 2) < self.prec:
+            if n > 0:
+                prod = prod * (one + (z_s ** n))
+            res = res + (z_s ** (n * (n + 1) // 2)) * prod
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def F1_5(self, z: Any) -> QSeries:
+        """5th-order F_1(q) = sum_{n>=0} q^(2n(n+1)) / (q; q^2)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("F1_5 requires positive valuation")
+        cache_key = ("F1_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 0
+        while vz * (2 * n * (n + 1)) < self.prec:
+            den = den * (one - (z_s ** (2 * n + 1)))
+            res = res + (z_s ** (2 * n * (n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def chi1_5(self, z: Any) -> QSeries:
+        """5th-order chi_1(q) = sum_{n>=0} q^n / (q^(n+1); q)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("chi1_5 requires positive valuation")
+        cache_key = ("chi1_5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        res = QSeries.const(0, self.prec)
+        n = 0
+        while vz * n < self.prec:
+            res = res + (z_s ** n) / self.qpoch(z_s ** (n + 1), z_s, n + 1)
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def Phi5(self, z: Any) -> QSeries:
+        """Mock Theta Conjecture auxiliary Phi(q) = -1 + sum_{n>=0} q^(5n^2) / ((q; q^5)_{n+1} (q^4; q^5)_n)."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("Phi5 requires positive valuation")
+        cache_key = ("Phi5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        z5 = z_s ** 5
+        z4 = z_s ** 4
+        res = QSeries.const(-1, self.prec)
+        n = 0
+        while vz * (5 * n * n) < self.prec:
+            den = self.qpoch(z_s, z5, n + 1) * self.qpoch(z4, z5, n)
+            res = res + (z_s ** (5 * n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def Psi5(self, z: Any) -> QSeries:
+        """Mock Theta Conjecture auxiliary Psi(q) = -1 + sum_{n>=0} q^(5n^2) / ((q^2; q^5)_{n+1} (q^3; q^5)_n)."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("Psi5 requires positive valuation")
+        cache_key = ("Psi5", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        z5 = z_s ** 5
+        z2 = z_s ** 2
+        z3 = z_s ** 3
+        res = QSeries.const(-1, self.prec)
+        n = 0
+        while vz * (5 * n * n) < self.prec:
+            den = self.qpoch(z2, z5, n + 1) * self.qpoch(z3, z5, n)
+            res = res + (z_s ** (5 * n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    # --- 6th-order mock theta functions (LN pp. 2, 4, 6, 13, 17; Andrews-Hickerson 1991) ---
+
+    def phi6(self, z: Any) -> QSeries:
+        """6th-order phi(q) = sum_{n>=0} (-1)^n q^(n^2) (q; q^2)_n / (-q; q)_{2n}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("phi6 requires positive valuation")
+        cache_key = ("phi6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        num_p = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            num_p = num_p * (one - (z_s ** (2 * n - 1)))
+            den = den * (one + (z_s ** (2 * n - 1))) * (one + (z_s ** (2 * n)))
+            sgn = -1 if (n & 1) else 1
+            res = res + sgn * (z_s ** (n * n)) * num_p / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def psi6(self, z: Any) -> QSeries:
+        """6th-order psi(q) = sum_{n>=0} (-1)^n q^((n+1)^2) (q; q^2)_n / (-q; q)_{2n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("psi6 requires positive valuation")
+        cache_key = ("psi6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        num_p = one
+        den = one + z_s
+        n = 0
+        while vz * ((n + 1) * (n + 1)) < self.prec:
+            if n > 0:
+                num_p = num_p * (one - (z_s ** (2 * n - 1)))
+                den = den * (one + (z_s ** (2 * n))) * (one + (z_s ** (2 * n + 1)))
+            sgn = -1 if (n & 1) else 1
+            res = res + sgn * (z_s ** ((n + 1) * (n + 1))) * num_p / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def rho6(self, z: Any) -> QSeries:
+        """6th-order rho(q) = sum_{n>=0} q^(n(n+1)/2) (-q; q)_n / (q; q^2)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("rho6 requires positive valuation")
+        cache_key = ("rho6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        num_p = one
+        den = one
+        n = 0
+        while vz * (n * (n + 1) // 2) < self.prec:
+            if n > 0:
+                num_p = num_p * (one + (z_s ** n))
+            den = den * (one - (z_s ** (2 * n + 1)))
+            res = res + (z_s ** (n * (n + 1) // 2)) * num_p / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def sigma6(self, z: Any) -> QSeries:
+        """6th-order sigma(q) = sum_{n>=0} q^((n+1)(n+2)/2) (-q; q)_n / (q; q^2)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("sigma6 requires positive valuation")
+        cache_key = ("sigma6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        num_p = one
+        den = one
+        n = 0
+        while vz * ((n + 1) * (n + 2) // 2) < self.prec:
+            if n > 0:
+                num_p = num_p * (one + (z_s ** n))
+            den = den * (one - (z_s ** (2 * n + 1)))
+            res = res + (z_s ** ((n + 1) * (n + 2) // 2)) * num_p / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def lambda6(self, z: Any) -> QSeries:
+        """6th-order lambda(q) = sum_{n>=0} (-1)^n q^n (q; q^2)_n / (-q; q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("lambda6 requires positive valuation")
+        cache_key = ("lambda6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        num_p = one
+        den = one
+        n = 1
+        while vz * n < self.prec:
+            num_p = num_p * (one - (z_s ** (2 * n - 1)))
+            den = den * (one + (z_s ** n))
+            sgn = -1 if (n & 1) else 1
+            res = res + sgn * (z_s ** n) * num_p / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def mu6(self, z: Any) -> QSeries:
+        """6th-order mu(q) = Cesaro sum of sum_{n>=0} (-1)^n (q; q^2)_n / (-q; q)_n
+        = 1/2 + 1/2 * sum_{n>=0} (-1)^n (q; q^2)_n (q^(n+1) + q^(2n+1)) / (-q; q)_{n+1}.
+        """
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("mu6 requires positive valuation")
+        cache_key = ("mu6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        half = Fraction(1, 2)
+        res = QSeries.const(half, self.prec)
+        num_p = one
+        den = one
+        n = 0
+        while vz * (n + 1) < self.prec:
+            if n > 0:
+                num_p = num_p * (one - (z_s ** (2 * n - 1)))
+            den = den * (one + (z_s ** (n + 1)))
+            sgn = -half if (n & 1) else half
+            res = res + sgn * num_p * ((z_s ** (n + 1)) + (z_s ** (2 * n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def gamma6(self, z: Any) -> QSeries:
+        """6th-order gamma(q) = sum_{n>=0} q^(n^2) (q; q)_n / (q^3; q^3)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("gamma6 requires positive valuation")
+        cache_key = ("gamma6", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            zn = z_s ** n
+            den = den * (one + zn + zn * zn)
+            res = res + (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    # --- 7th-order mock theta functions (Last Letter p. 131) ---
+
+    def F0_7(self, z: Any) -> QSeries:
+        """7th-order F_0(q) = sum_{n>=0} q^(n^2) / (q^(n+1); q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("F0_7 requires positive valuation")
+        cache_key = ("F0_7", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        res = QSeries.const(1, self.prec)
+        n = 1
+        while vz * (n * n) < self.prec:
+            res = res + (z_s ** (n * n)) / self.qpoch(z_s ** (n + 1), z_s, n)
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def F1_7(self, z: Any) -> QSeries:
+        """7th-order F_1(q) = sum_{n>=1} q^(n^2) / (q^n; q)_n."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("F1_7 requires positive valuation")
+        cache_key = ("F1_7", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        res = QSeries.const(0, self.prec)
+        n = 1
+        while vz * (n * n) < self.prec:
+            res = res + (z_s ** (n * n)) / self.qpoch(z_s ** n, z_s, n)
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def F2_7(self, z: Any) -> QSeries:
+        """7th-order F_2(q) = sum_{n>=0} q^(n(n+1)) / (q^(n+1); q)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("F2_7 requires positive valuation")
+        cache_key = ("F2_7", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        res = QSeries.const(0, self.prec)
+        n = 0
+        while vz * (n * (n + 1)) < self.prec:
+            res = res + (z_s ** (n * (n + 1))) / self.qpoch(z_s ** (n + 1), z_s, n + 1)
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    # --- 10th-order mock theta functions (LN p. 9; Choi 1999) ---
+
+    def phi10(self, z: Any) -> QSeries:
+        """10th-order phi(q) = sum_{n>=0} q^(n(n+1)/2) / (q; q^2)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("phi10 requires positive valuation")
+        cache_key = ("phi10", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 0
+        while vz * (n * (n + 1) // 2) < self.prec:
+            den = den * (one - (z_s ** (2 * n + 1)))
+            res = res + (z_s ** (n * (n + 1) // 2)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def psi10(self, z: Any) -> QSeries:
+        """10th-order psi(q) = sum_{n>=0} q^((n+1)(n+2)/2) / (q; q^2)_{n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("psi10 requires positive valuation")
+        cache_key = ("psi10", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one
+        n = 0
+        while vz * ((n + 1) * (n + 2) // 2) < self.prec:
+            den = den * (one - (z_s ** (2 * n + 1)))
+            res = res + (z_s ** ((n + 1) * (n + 2) // 2)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def X10(self, z: Any) -> QSeries:
+        """10th-order X(q) = sum_{n>=0} (-1)^n q^(n^2) / (-q; q)_{2n}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("X10 requires positive valuation")
+        cache_key = ("X10", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = one
+        den = one
+        n = 1
+        while vz * (n * n) < self.prec:
+            den = den * (one + (z_s ** (2 * n - 1))) * (one + (z_s ** (2 * n)))
+            sgn = -1 if (n & 1) else 1
+            res = res + sgn * (z_s ** (n * n)) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
+    def chi10(self, z: Any) -> QSeries:
+        """10th-order chi(q) = sum_{n>=0} (-1)^n q^((n+1)^2) / (-q; q)_{2n+1}."""
+        z_s = self._to_series(z)
+        vz = z_s.valuation()
+        if vz <= 0:
+            raise ExactSeriesUnsupported("chi10 requires positive valuation")
+        cache_key = ("chi10", self._key(z_s))
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+        one = QSeries.const(1, self.prec)
+        res = QSeries.const(0, self.prec)
+        den = one + z_s
+        n = 0
+        while vz * ((n + 1) * (n + 1)) < self.prec:
+            if n > 0:
+                den = den * (one + (z_s ** (2 * n))) * (one + (z_s ** (2 * n + 1)))
+            sgn = -1 if (n & 1) else 1
+            res = res + sgn * (z_s ** ((n + 1) * (n + 1))) / den
+            n += 1
+        self._cache[cache_key] = res
+        return res
+
     def env(self) -> Dict[str, Any]:
         return {
             "q": self.q,
@@ -714,6 +1742,57 @@ class QSeriesContext:
             "dissect": self.dissect,
             "sqrt": self.sqrt,
             "Rational": Fraction,
+            # Wave 2B continued fractions & false theta
+            "qcf_eval": self.qcf_eval,
+            "qcf_rr": self.qcf_rr,
+            "qcf_cubic": self.qcf_cubic,
+            "qcf_gg": self.qcf_gg,
+            "qcf_p44": self.qcf_p44,
+            "qcf_alt": self.qcf_alt,
+            "qcf_eisenstein": self.qcf_eisenstein,
+            "false_theta": self.false_theta,
+            # Wave 2A basic hypergeometric, Appell-Lerch, cube-root diff
+            "qhyper": self.qhyper,
+            "appell_sum": self.appell_sum,
+            "omega_diff": self.omega_diff,
+            # 3rd-order mock theta
+            "f3": self.f3,
+            "phi3": self.phi3,
+            "psi3": self.psi3,
+            "chi3": self.chi3,
+            "omega3": self.omega3,
+            "nu3": self.nu3,
+            "rho3": self.rho3,
+            # 5th-order mock theta + Mock Theta Conjecture auxiliaries
+            "f0_5": self.f0_5,
+            "phi0_5": self.phi0_5,
+            "psi0_5": self.psi0_5,
+            "F0_5": self.F0_5,
+            "chi0_5": self.chi0_5,
+            "f1_5": self.f1_5,
+            "phi1_5": self.phi1_5,
+            "psi1_5": self.psi1_5,
+            "F1_5": self.F1_5,
+            "chi1_5": self.chi1_5,
+            "Phi5": self.Phi5,
+            "Psi5": self.Psi5,
+            # 6th-order mock theta
+            "phi6": self.phi6,
+            "psi6": self.psi6,
+            "rho6": self.rho6,
+            "sigma6": self.sigma6,
+            "lambda6": self.lambda6,
+            "mu6": self.mu6,
+            "gamma6": self.gamma6,
+            # 7th-order mock theta
+            "F0_7": self.F0_7,
+            "F1_7": self.F1_7,
+            "F2_7": self.F2_7,
+            # 10th-order mock theta
+            "phi10": self.phi10,
+            "psi10": self.psi10,
+            "X10": self.X10,
+            "chi10": self.chi10,
         }
 
 
@@ -826,6 +1905,755 @@ class MpmathContext:
     def R(self, z: Any) -> mp.mpf:
         return self._eisenstein(z, 6, -504)
 
+    def _num(self, val: Any) -> Any:
+        return val if isinstance(val, mp.mpc) else mp.mpf(val)
+
+    def sigma_gen(self, k: Any, a: Any = 0, z: Any = None) -> mp.mpf:
+        k_i = int(round(float(mp.re(k))))
+        a_i = int(round(float(mp.re(a))))
+        zv = self.q if z is None else self._num(z)
+        s = mp.mpf(0)
+        # sum_{n>=1} n^a sigma_k(n) z^n = sum_{d>=1} d^k * sum_{m>=1} (d*m)^a z^(d*m)
+        # Direct sum over n using exact divisor power sum:
+        n = 1
+        while n < 20000:
+            zn = zv ** n
+            # Estimate size; exact sigma_k(n)
+            sig = sum(d ** k_i for d in range(1, n + 1) if n % d == 0)
+            term = (n ** a_i) * sig * zn
+            s += term
+            if n > 10 and abs(term) < self.eps:
+                break
+            n += 1
+        return s
+
+    def legendre_lambert(self, p: Any, k: Any = 1, den_pow: Any = 1, z: Any = None) -> mp.mpf:
+        p_i = int(round(float(mp.re(p))))
+        k_i = int(round(float(mp.re(k))))
+        d_i = int(round(float(mp.re(den_pow))))
+        zv = self.q if z is None else self._num(z)
+        s = mp.mpf(0)
+        n = 1
+        while n < 20000:
+            u = zv ** n
+            if abs(u) < self.eps and n > 5:
+                break
+            leg = int(sp.jacobi_symbol(n, p_i))
+            if leg != 0:
+                if d_i == 1:
+                    fd = u / (1 - u)
+                elif d_i == 2:
+                    fd = u / ((1 - u) ** 2)
+                elif d_i == 3:
+                    fd = u * (1 + u) / ((1 - u) ** 3)
+                else:
+                    fd = mp.mpf(0)
+                    m = 1
+                    um = u
+                    while abs(um) * (m ** (d_i - 1)) >= self.eps:
+                        fd += (m ** (d_i - 1)) * um
+                        m += 1
+                        um *= u
+                s += leg * (n ** k_i) * fd
+            n += 1
+        return s
+
+    # --- Wave 2B continued fractions & false theta (mpmath) ---
+
+    def qcf_eval(self, a_terms: Any, b_terms: Any) -> Any:
+        if not isinstance(a_terms, (list, tuple)) or not isinstance(b_terms, (list, tuple)):
+            raise ValueError("qcf_eval expects list/tuple arguments")
+        if len(a_terms) == 0 or len(a_terms) != len(b_terms):
+            raise ValueError("qcf_eval requires equal-length non-empty lists")
+        a_v = [self._num(x) for x in a_terms]
+        b_v = [self._num(x) for x in b_terms]
+        c = b_v[-1]
+        for k in range(len(a_v) - 1, 0, -1):
+            c = b_v[k - 1] + a_v[k] / c
+        return a_v[0] / c
+
+    def _qcf_from_numerators(self, a_list: List[Any]) -> Any:
+        c = mp.mpf(1)
+        for k in range(len(a_list) - 1, -1, -1):
+            c = 1 + a_list[k] / c
+        return 1 / c
+
+    def qcf_rr(self, z: Any) -> Any:
+        zv = self._num(z)
+        if abs(zv) >= 1:
+            raise ValueError(f"mpmath qcf_rr requires |z| < 1, got {zv}")
+        m = 10
+        while abs(zv) ** ((m + 1) * (m + 2) // 2) >= self.eps and m < 500:
+            m += 1
+        c = mp.mpf(1)
+        for k in range(m, 0, -1):
+            c = 1 + (zv ** k) / c
+        return 1 / c
+
+    def qcf_cubic(self, z: Any) -> Any:
+        zv = self._num(z)
+        if abs(zv) >= 1:
+            raise ValueError(f"mpmath qcf_cubic requires |z| < 1, got {zv}")
+        m = 10
+        while abs(zv) ** ((m + 1) * (m + 2) // 2) >= self.eps and m < 500:
+            m += 1
+        c = mp.mpf(1)
+        for k in range(m, 0, -1):
+            zk = zv ** k
+            c = 1 + (zk + zk * zk) / c
+        return 1 / c
+
+    def qcf_gg(self, z: Any) -> Any:
+        zv = self._num(z)
+        if abs(zv) >= 1:
+            raise ValueError(f"mpmath qcf_gg requires |z| < 1, got {zv}")
+        m = 10
+        while (abs(zv) ** (m * (m + 1)) >= self.eps or abs(zv) ** (2 * m + 1) >= self.eps) and m < 500:
+            m += 1
+        c = 1 + (zv ** (2 * m + 1))
+        for k in range(m, 0, -1):
+            c = 1 + (zv ** (2 * k - 1)) + (zv ** (2 * k)) / c
+        return 1 / c
+
+    def qcf_p44(self, a: Any, b: Any, z: Any) -> Any:
+        av = self._num(a)
+        bv = self._num(b)
+        zv = self._num(z)
+        if abs(zv) >= 1:
+            raise ValueError(f"mpmath qcf_p44 requires |z| < 1, got {zv}")
+        nums: List[Any] = []
+        prod_mag = mp.mpf(1)
+        for k in range(1, 500):
+            zk = zv ** k
+            ak = zk * zk + (av if (k & 1) else bv) * zk
+            if ak == 0:
+                break
+            nums.append(ak)
+            prod_mag *= abs(ak)
+            if k >= 10 and prod_mag < self.eps:
+                break
+        return self._qcf_from_numerators(nums)
+
+    def qcf_alt(self, a: Any, b: Any, z: Any) -> Any:
+        av = self._num(a)
+        bv = self._num(b)
+        zv = self._num(z)
+        if abs(zv) >= 1:
+            raise ValueError(f"mpmath qcf_alt requires |z| < 1, got {zv}")
+        nums: List[Any] = []
+        prod_mag = mp.mpf(1)
+        for k in range(1, 500):
+            j = (k + 1) // 2
+            ak = (av if (k & 1) else bv) * (zv ** j)
+            if ak == 0:
+                break
+            nums.append(ak)
+            prod_mag *= abs(ak)
+            if k >= 10 and prod_mag < self.eps:
+                break
+        return self._qcf_from_numerators(nums)
+
+    def qcf_eisenstein(self, a: Any, b: Any, z: Any) -> Any:
+        av = self._num(a)
+        bv = self._num(b)
+        zv = self._num(z)
+        if abs(zv) >= 1:
+            raise ValueError(f"mpmath qcf_eisenstein requires |z| < 1, got {zv}")
+        nums: List[Any] = []
+        prod_mag = mp.mpf(1)
+        for k in range(1, 500):
+            ak = av * (zv ** k) if (k & 1) else (av * (zv ** k) + bv * (zv ** (k // 2)))
+            if ak == 0:
+                break
+            nums.append(ak)
+            prod_mag *= abs(ak)
+            if k >= 10 and prod_mag < self.eps:
+                break
+        return self._qcf_from_numerators(nums)
+
+    def false_theta(self, a: Any, b: Any) -> Any:
+        av = self._num(a)
+        bv = self._num(b)
+        s = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            t1 = n * (n + 1) // 2
+            t2 = n * (n - 1) // 2
+            term1 = (av ** t1) * (bv ** t2)
+            term2 = (av ** t2) * (bv ** t1)
+            s += term1 - term2
+            if abs(term1) < self.eps and abs(term2) < self.eps:
+                break
+            n += 1
+        return s
+
+    # --- Wave 2A basic hypergeometric, Appell-Lerch, cube-root diff (mpmath) ---
+
+    def _parse_poch_params(self, params: Any, q_base: Any) -> List[Tuple[Any, Any]]:
+        out: List[Tuple[Any, Any]] = []
+        for item in params:
+            if isinstance(item, (list, tuple)) and len(item) == 2:
+                out.append((self._num(item[0]), self._num(item[1])))
+            else:
+                out.append((self._num(item), q_base))
+        return out
+
+    def qhyper(self, a_list: Any, b_list: Any, q_base: Any, z: Any, w: Any = 1) -> Any:
+        qb = self._num(q_base)
+        zv = self._num(z)
+        wv = self._num(w)
+        a_pairs = self._parse_poch_params(a_list, qb)
+        b_pairs = self._parse_poch_params(b_list, qb)
+        res = mp.mpf(1)
+        num = mp.mpf(1)
+        den = mp.mpf(1)
+        cur_pow = mp.mpf(1)
+        cur_w = mp.mpf(1)
+        a_cur = [p[0] for p in a_pairs]
+        b_cur = [p[0] for p in b_pairs]
+        for _ in range(20000):
+            cur_pow *= zv * cur_w
+            cur_w *= wv
+            for i, (_, qi) in enumerate(a_pairs):
+                num *= 1 - a_cur[i]
+                a_cur[i] *= qi
+            for j, (_, rj) in enumerate(b_pairs):
+                den *= 1 - b_cur[j]
+                b_cur[j] *= rj
+            term = cur_pow * num / den
+            res += term
+            if abs(term) < self.eps:
+                break
+        return res
+
+    def appell_sum(
+        self, c_quad: Any, c_lin: Any, a_den: Any, b_den: Any, z: Any = None, sgn: Any = 1
+    ) -> Any:
+        cq = int(round(float(mp.re(c_quad))))
+        cl = int(round(float(mp.re(c_lin))))
+        bd = int(round(float(mp.re(b_den))))
+        sg = int(round(float(mp.re(sgn))))
+        zv = self.q if z is None else self._num(z)
+        av = self._num(a_den)
+        res = 1 / (1 - av)
+        n = 1
+        while n < 20000:
+            exp_p = cq * n * (n - 1) // 2 + cl * n
+            term = ((-1 if (sg < 0 and (n & 1)) else 1) * (zv ** exp_p)) / (1 - av * (zv ** (bd * n)))
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        inv_a = 1 / av
+        m = 1
+        while m < 20000:
+            exp_m = cq * m * (m + 1) // 2 + (bd - cl) * m
+            term = -((-1 if (sg < 0 and (m & 1)) else 1) * inv_a * (zv ** exp_m)) / (
+                1 - inv_a * (zv ** (bd * m))
+            )
+            res += term
+            if abs(term) < self.eps:
+                break
+            m += 1
+        return res
+
+    def omega_diff(self, fn: Any, z: Any, shift: Any = 0) -> Any:
+        w = mp.exp(2j * mp.pi / 3)
+        s_i = int(round(float(mp.re(shift))))
+        zv = self._num(z)
+        val = ((w ** s_i) * fn(w * zv) - (w ** (2 * s_i)) * fn((w * w) * zv)) / (w - w * w)
+        return mp.re(val) if abs(mp.im(val)) < mp.mpf("1e-50") else val
+
+    # --- 3rd-order mock theta (mpmath) ---
+
+    def f3(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            f = 1 + (zv ** n)
+            den *= f * f
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def phi3(self, z: Any) -> Any:
+        zv = self._num(z)
+        z2 = zv * zv
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            den *= 1 + (z2 ** n)
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def psi3(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            den *= 1 - (zv ** (2 * n - 1))
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def chi3(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            zn = zv ** n
+            den *= 1 - zn + zn * zn
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def omega3(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            f = 1 - (zv ** (2 * n + 1))
+            den *= f * f
+            term = (zv ** (2 * n * (n + 1))) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def nu3(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            den *= 1 + (zv ** (2 * n + 1))
+            term = (zv ** (n * (n + 1))) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def rho3(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            u = zv ** (2 * n + 1)
+            den *= 1 + u + u * u
+            term = (zv ** (2 * n * (n + 1))) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    # --- 5th-order mock theta (mpmath) ---
+
+    def f0_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            den *= 1 + (zv ** n)
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def phi0_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        prod = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            prod *= 1 + (zv ** (2 * n - 1))
+            term = (zv ** (n * n)) * prod
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def psi0_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        prod = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            if n > 0:
+                prod *= 1 + (zv ** n)
+            term = (zv ** ((n + 1) * (n + 2) // 2)) * prod
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def F0_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            den *= 1 - (zv ** (2 * n - 1))
+            term = (zv ** (2 * n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def chi0_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            term = (zv ** n) / self.qpoch(zv ** (n + 1), zv, n)
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def f1_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            den *= 1 + (zv ** n)
+            term = (zv ** (n * (n + 1))) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def phi1_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        prod = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            if n > 0:
+                prod *= 1 + (zv ** (2 * n - 1))
+            term = (zv ** ((n + 1) * (n + 1))) * prod
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def psi1_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        prod = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            if n > 0:
+                prod *= 1 + (zv ** n)
+            term = (zv ** (n * (n + 1) // 2)) * prod
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def F1_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            den *= 1 - (zv ** (2 * n + 1))
+            term = (zv ** (2 * n * (n + 1))) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def chi1_5(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        n = 0
+        while n < 20000:
+            term = (zv ** n) / self.qpoch(zv ** (n + 1), zv, n + 1)
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def Phi5(self, z: Any) -> Any:
+        zv = self._num(z)
+        z5 = zv ** 5
+        z4 = zv ** 4
+        res = mp.mpf(-1)
+        n = 0
+        while n < 20000:
+            term = (zv ** (5 * n * n)) / (self.qpoch(zv, z5, n + 1) * self.qpoch(z4, z5, n))
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def Psi5(self, z: Any) -> Any:
+        zv = self._num(z)
+        z5 = zv ** 5
+        z2 = zv ** 2
+        z3 = zv ** 3
+        res = mp.mpf(-1)
+        n = 0
+        while n < 20000:
+            term = (zv ** (5 * n * n)) / (self.qpoch(z2, z5, n + 1) * self.qpoch(z3, z5, n))
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    # --- 6th-order mock theta (mpmath) ---
+
+    def phi6(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        num_p = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            num_p *= 1 - (zv ** (2 * n - 1))
+            den *= (1 + (zv ** (2 * n - 1))) * (1 + (zv ** (2 * n)))
+            term = (-1 if (n & 1) else 1) * (zv ** (n * n)) * num_p / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def psi6(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        num_p = mp.mpf(1)
+        den = 1 + zv
+        n = 0
+        while n < 20000:
+            if n > 0:
+                num_p *= 1 - (zv ** (2 * n - 1))
+                den *= (1 + (zv ** (2 * n))) * (1 + (zv ** (2 * n + 1)))
+            term = (-1 if (n & 1) else 1) * (zv ** ((n + 1) * (n + 1))) * num_p / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def rho6(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        num_p = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            if n > 0:
+                num_p *= 1 + (zv ** n)
+            den *= 1 - (zv ** (2 * n + 1))
+            term = (zv ** (n * (n + 1) // 2)) * num_p / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def sigma6(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        num_p = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            if n > 0:
+                num_p *= 1 + (zv ** n)
+            den *= 1 - (zv ** (2 * n + 1))
+            term = (zv ** ((n + 1) * (n + 2) // 2)) * num_p / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def lambda6(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        num_p = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            num_p *= 1 - (zv ** (2 * n - 1))
+            den *= 1 + (zv ** n)
+            term = (-1 if (n & 1) else 1) * (zv ** n) * num_p / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def mu6(self, z: Any) -> Any:
+        zv = self._num(z)
+        half = mp.mpf("0.5")
+        res = half
+        num_p = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            if n > 0:
+                num_p *= 1 - (zv ** (2 * n - 1))
+            den *= 1 + (zv ** (n + 1))
+            term = (-half if (n & 1) else half) * num_p * ((zv ** (n + 1)) + (zv ** (2 * n + 1))) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def gamma6(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            zn = zv ** n
+            den *= 1 + zn + zn * zn
+            term = (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    # --- 7th-order mock theta (mpmath) ---
+
+    def F0_7(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            term = (zv ** (n * n)) / self.qpoch(zv ** (n + 1), zv, n)
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def F1_7(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        n = 1
+        while n < 20000:
+            term = (zv ** (n * n)) / self.qpoch(zv ** n, zv, n)
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def F2_7(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        n = 0
+        while n < 20000:
+            term = (zv ** (n * (n + 1))) / self.qpoch(zv ** (n + 1), zv, n + 1)
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    # --- 10th-order mock theta (mpmath) ---
+
+    def phi10(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            den *= 1 - (zv ** (2 * n + 1))
+            term = (zv ** (n * (n + 1) // 2)) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def psi10(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = mp.mpf(1)
+        n = 0
+        while n < 20000:
+            den *= 1 - (zv ** (2 * n + 1))
+            term = (zv ** ((n + 1) * (n + 2) // 2)) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def X10(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(1)
+        den = mp.mpf(1)
+        n = 1
+        while n < 20000:
+            den *= (1 + (zv ** (2 * n - 1))) * (1 + (zv ** (2 * n)))
+            term = (-1 if (n & 1) else 1) * (zv ** (n * n)) / den
+            res += term
+            if abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
+    def chi10(self, z: Any) -> Any:
+        zv = self._num(z)
+        res = mp.mpf(0)
+        den = 1 + zv
+        n = 0
+        while n < 20000:
+            if n > 0:
+                den *= (1 + (zv ** (2 * n))) * (1 + (zv ** (2 * n + 1)))
+            term = (-1 if (n & 1) else 1) * (zv ** ((n + 1) * (n + 1))) / den
+            res += term
+            if n > 0 and abs(term) < self.eps:
+                break
+            n += 1
+        return res
+
     def env(self) -> Dict[str, Any]:
         return {
             "q": self.q,
@@ -847,8 +2675,61 @@ class MpmathContext:
             "E4": self.Q,
             "R": self.R,
             "E6": self.R,
+            "sigma_gen": self.sigma_gen,
+            "legendre_lambert": self.legendre_lambert,
             "sqrt": mp.sqrt,
             "Rational": lambda a, b: mp.mpf(a) / mp.mpf(b),
+            # Wave 2B continued fractions & false theta
+            "qcf_eval": self.qcf_eval,
+            "qcf_rr": self.qcf_rr,
+            "qcf_cubic": self.qcf_cubic,
+            "qcf_gg": self.qcf_gg,
+            "qcf_p44": self.qcf_p44,
+            "qcf_alt": self.qcf_alt,
+            "qcf_eisenstein": self.qcf_eisenstein,
+            "false_theta": self.false_theta,
+            # Wave 2A basic hypergeometric, Appell-Lerch, cube-root diff
+            "qhyper": self.qhyper,
+            "appell_sum": self.appell_sum,
+            "omega_diff": self.omega_diff,
+            # 3rd-order mock theta
+            "f3": self.f3,
+            "phi3": self.phi3,
+            "psi3": self.psi3,
+            "chi3": self.chi3,
+            "omega3": self.omega3,
+            "nu3": self.nu3,
+            "rho3": self.rho3,
+            # 5th-order mock theta + Mock Theta Conjecture auxiliaries
+            "f0_5": self.f0_5,
+            "phi0_5": self.phi0_5,
+            "psi0_5": self.psi0_5,
+            "F0_5": self.F0_5,
+            "chi0_5": self.chi0_5,
+            "f1_5": self.f1_5,
+            "phi1_5": self.phi1_5,
+            "psi1_5": self.psi1_5,
+            "F1_5": self.F1_5,
+            "chi1_5": self.chi1_5,
+            "Phi5": self.Phi5,
+            "Psi5": self.Psi5,
+            # 6th-order mock theta
+            "phi6": self.phi6,
+            "psi6": self.psi6,
+            "rho6": self.rho6,
+            "sigma6": self.sigma6,
+            "lambda6": self.lambda6,
+            "mu6": self.mu6,
+            "gamma6": self.gamma6,
+            # 7th-order mock theta
+            "F0_7": self.F0_7,
+            "F1_7": self.F1_7,
+            "F2_7": self.F2_7,
+            # 10th-order mock theta
+            "phi10": self.phi10,
+            "psi10": self.psi10,
+            "X10": self.X10,
+            "chi10": self.chi10,
         }
 
 
@@ -884,6 +2765,10 @@ def _safe_eval_ast(node: ast.AST, env: Dict[str, Any], num_ctor: Any) -> Any:
         if isinstance(node.op, ast.Pow):
             return left ** right
         raise ValueError(f"Unsupported binary op: {type(node.op).__name__}")
+    if isinstance(node, ast.List):
+        return [_safe_eval_ast(el, env, num_ctor) for el in node.elts]
+    if isinstance(node, ast.Tuple):
+        return tuple(_safe_eval_ast(el, env, num_ctor) for el in node.elts)
     if isinstance(node, ast.Call):
         if not isinstance(node.func, ast.Name) or node.func.id not in env:
             raise ValueError(f"Disallowed function call: {ast.dump(node.func)}")
@@ -926,6 +2811,23 @@ def _infer_dissect_scale(exprs: List[str]) -> int:
             ):
                 scale = max(scale, int(node.args[1].value))
     return scale
+
+
+def _has_series_only_op(exprs: List[str]) -> bool:
+    """Detect operators (like qderiv) that operate on formal series rather than scalars."""
+    for expr_str in exprs:
+        try:
+            tree = ast.parse(expr_str, mode="eval")
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id in ("qderiv", "dissect")
+            ):
+                return True
+    return False
 
 
 def check_pair(
@@ -981,7 +2883,7 @@ def check_pair(
                     return (False, "q_series_exact", "", shown)
 
                 fp = lhs_s.fingerprint(min(order, 20))
-                if verify_numeric and dissect_scale == 1:
+                if verify_numeric and dissect_scale == 1 and not _has_series_only_op([lhs_str, rhs_str]):
                     ok_num, _, _, disc_num = _check_mpmath(lhs_str, rhs_str)
                     if not ok_num:
                         return (False, "q_series_exact+mpmath", "", f"Exact series matched O(q^{order}) but mpmath failed: {disc_num}")

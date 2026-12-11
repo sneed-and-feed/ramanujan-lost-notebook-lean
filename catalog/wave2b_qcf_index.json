@@ -1,0 +1,265 @@
+{
+  "title": "Wave 2B: Rogers-Ramanujan & q-Continued Fractions in Ramanujan's Lost Notebook and Letters",
+  "source_pdf": "Srinivasa Ramanujan The Lost Note Book And Other Unpublished Papers 1988 New Delhi - Narosa Publishing House .pdf",
+  "pdf_offset": 35,
+  "rendered_dir": "work/pages/qcf",
+  "catalog_file": "catalog/pages/q_continued_fractions.json",
+  "total_indexed_pages": 27,
+  "reference_crosswalk": "George E. Andrews & Bruce C. Berndt, Ramanujan's Lost Notebook, Part I (Springer, 2005), Chapters 1-6 & 15",
+  "topic_clusters": [
+    {
+      "cluster": "rr_cf_core",
+      "title": "Rogers-Ramanujan Continued Fraction Core, Differential, Eta & Eisenstein Identities",
+      "book_pages": [44, 363, 364],
+      "description": "Quotient representation R_tilde(q) = H(q)/G(q), logarithmic differential equation, level-5 Eisenstein/Lambert relations, iconic 1/R - 1 - R and 1/R^5 - 11 - R^5 eta-quotient identities, and dual R(q^5) formulas."
+    },
+    {
+      "cluster": "rr_cf_modular",
+      "title": "Rogers-Ramanujan Continued Fraction Modular Equations & k-Parametrization",
+      "book_pages": [53, 56, 205, 365],
+      "description": "Algebraic modular equations linking R(q) with R(q^2), R(q^3), S(q) = -R(-q), R(q^4), and R(q^5), three-variable relations on p. 205, and Ramanujan's k = R(q)R(q^2)^2 parametrization."
+    },
+    {
+      "cluster": "rr_cf_dissection_finite",
+      "title": "Dissections & Finite Rogers-Ramanujan Continued Fractions",
+      "book_pages": [49, 50, 57],
+      "description": "Pentagonal/theta-quotient forms, 2-dissections and 5-dissections of R_tilde(q) and 1/R_tilde(q), coefficient tables, and Schur polynomial recurrences / finite-convergent formulas."
+    },
+    {
+      "cluster": "cubic_cf",
+      "title": "Ramanujan's Cubic Continued Fraction G_3(q)",
+      "book_pages": [44, 366],
+      "description": "Infinite product and eta-quotient representation, psi/phi/eta modular identities on p. 366, and duplication, sign-flip, and triplication modular equations for G_3(q)."
+    },
+    {
+      "cluster": "generalized_qcf",
+      "title": "Generalized Heine, Selberg, Eisenstein & Göllnitz-Gordon q-Continued Fractions",
+      "book_pages": [40, 41, 42, 43, 44, 45, 46, 54],
+      "description": "Ramanujan's p. 44 9-case master family (orders 4, 5, 6, 8 including Göllnitz-Gordon and Rogers false theta CFs), Heine/Eisenstein 2-parameter CFs on pp. 40-44, and alternating Bauer-Muir CF transformations on p. 54."
+    },
+    {
+      "cluster": "analytic_special_values",
+      "title": "Explicit Analytic & Singular-Modulus Evaluations (Tier 3 Isolated)",
+      "book_pages": [46, 204, 206, 208, 210, 364, 366],
+      "description": "Modular reciprocity for R(e^{-2 alpha}) and R(e^{-2 beta}), singular-modulus evaluations of R(q), S(q), and G_3(e^{-pi sqrt(10)}) verified numerically to 50 digits and isolated as Tier 3."
+    }
+  ],
+  "pages": [
+    {
+      "book_page": 40,
+      "pdf_index": 75,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p40.png",
+      "summary": "General two-parameter basic hypergeometric series G(a) and continued fraction G(ax)/G(a) = 1/(1 + ax/(1 + (ax^2+bx)/(1 + ...))) with even/odd contractions."
+    },
+    {
+      "book_page": 41,
+      "pdf_index": 76,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p41.png",
+      "summary": "Generalized three-parameter G(a, lambda) continued fraction G(ax, lambda x)/G(a, lambda) and Rogers-Fine / Heine q-series transformations."
+    },
+    {
+      "book_page": 42,
+      "pdf_index": 77,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p42.png",
+      "summary": "Heine/Ramanujan alternating continued fraction G(a,b)/G(ax,b) = 1 + ax/(1 + bx/(1 + ax^2/(1 + bx^2/...))), symmetry G(a,b)/G(b,a), and Bauer-Muir contraction identities."
+    },
+    {
+      "book_page": 43,
+      "pdf_index": 78,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p43.png",
+      "summary": "Eisenstein-Heine continued fractions for false-theta series 1 - ax + a^2 x^3 - ... and product quotient (-ax^2; x^2)_inf / (-ax; x^2)_inf, plus general contraction."
+    },
+    {
+      "book_page": 44,
+      "pdf_index": 79,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p44.png",
+      "summary": "Iconic 9-case master family 1/(1 + (x^2+ax)/(1 + (x^4+bx^2)/(1 + ...))) for a,b in {0, +-1} covering orders 4, 5 (Rogers-Ramanujan), 6 (Cubic CF & false theta), and 8 (Göllnitz-Gordon), plus 3 additional CFs at bottom."
+    },
+    {
+      "book_page": 45,
+      "pdf_index": 80,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p45.png",
+      "summary": "Ramanujan's continued fraction for (q^2; q^3)_inf / (q; q^3)_inf (Andrews-Berndt Part I Ch. 6) and asymptotic expansions of continued fractions (Ch. 5)."
+    },
+    {
+      "book_page": 46,
+      "pdf_index": 81,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "analytic_special_values",
+      "rendered_png": "work/pages/qcf/p46.png",
+      "summary": "Integral representations of R(q), generalized continued fraction 1/(1 + (k+x)/(1 + (k+x^2)/...)), roots-of-unity evaluation, and explicit values of R and S."
+    },
+    {
+      "book_page": 47,
+      "pdf_index": 82,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_dissection_finite",
+      "rendered_png": "work/pages/qcf/p47.png",
+      "summary": "Lambert series ratios equal to R_tilde(x), R_tilde(x)^2, and R_tilde(x)^3, plus singular moduli yielding zeros of 1 - x/(1 - x^2/(1 - ...)) = 0."
+    },
+    {
+      "book_page": 48,
+      "pdf_index": 83,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_core",
+      "rendered_png": "work/pages/qcf/p48.png",
+      "summary": "Power-series inversion for zeros of 1 - ax/(1 - ax^2/(1 - ...)) = 0, plus cubic and Lambert series identities for the Rogers-Ramanujan continued fraction."
+    },
+    {
+      "book_page": 49,
+      "pdf_index": 84,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_dissection_finite",
+      "rendered_png": "work/pages/qcf/p49.png",
+      "summary": "Hand-computed coefficient tables for R_tilde(x) = sum u_n x^n and 1/R_tilde(x) = sum v_n x^n for 1 <= n <= 100 and asymptotic values at n = 1000..1004."
+    },
+    {
+      "book_page": 50,
+      "pdf_index": 85,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_dissection_finite",
+      "rendered_png": "work/pages/qcf/p50.png",
+      "summary": "Pentagonal/theta-quotient formulas, all ten 5-dissections, and all four 2-dissections of R_tilde(x) and 1/R_tilde(x) (containing documented sign slips in odd 2-dissections and circled swap of u_{5n+2}/u_{5n+3})."
+    },
+    {
+      "book_page": 51,
+      "pdf_index": 86,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p51.png",
+      "summary": "Incomplete elliptic integrals of eta-products linked to Rogers-Ramanujan CF and level-5 Eisenstein series identities."
+    },
+    {
+      "book_page": 52,
+      "pdf_index": 87,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p52.png",
+      "summary": "Incomplete elliptic integrals evaluating R(x)^{-5} + R(x)^5 and singular-modulus constants."
+    },
+    {
+      "book_page": 53,
+      "pdf_index": 88,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p53.png",
+      "summary": "Level-5 k-parametrization of R(x)^5 and R(x^2)^5 with exact eta-quotient identities for q(-q;q)_inf^24 and q^5(-q^5;q^5)_inf^24, plus level-7 Eisenstein identities."
+    },
+    {
+      "book_page": 54,
+      "pdf_index": 89,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "generalized_qcf",
+      "rendered_png": "work/pages/qcf/p54.png",
+      "summary": "5-dissection theta identities, Rogers-Ramanujan-Slater series, and Bauer-Muir continued fraction equivalence 1 + ax/(1 + ax^4/(1 + ax^8/...)) = 1/(1 - ax/(1 + ax/(1 - ax^3/(1 + ax^3/...))))."
+    },
+    {
+      "book_page": 55,
+      "pdf_index": 90,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p55.png",
+      "summary": "Schlafli-type modular equations for level-5 eta quotients and Rogers-Ramanujan G^11 H - x^2 G H^11 = 1 + 11 x G^6 H^6."
+    },
+    {
+      "book_page": 56,
+      "pdf_index": 91,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p56.png",
+      "summary": "Level-5 k = R(x)R(x^2)^2 parametrization identity 1/k - k + 1 = psi(x)^2 / (x psi(x^5)^2) and theta-function factorizations."
+    },
+    {
+      "book_page": 57,
+      "pdf_index": 92,
+      "section": "Lost Notebook (pp. 1-90)",
+      "cluster": "rr_cf_dissection_finite",
+      "rendered_png": "work/pages/qcf/p57.png",
+      "summary": "Finite Rogers-Ramanujan continued fractions: Schur polynomials P_n(a), three-term recurrences (with slip P_{n-2}(ax) for P_{n-2}(a)), determinant identity, finite-convergent formula, and root-of-unity table."
+    },
+    {
+      "book_page": 204,
+      "pdf_index": 239,
+      "section": "Appended Lost Notebook Sheets (pp. 178-216)",
+      "cluster": "analytic_special_values",
+      "rendered_png": "work/pages/qcf/p204.png",
+      "summary": "Explicit evaluations of S(e^{-pi/sqrt(35)}) (with slip 6 - 2 sqrt(5) corrected on p. 210 to 5 - 2 sqrt(5)), R(e^{-pi sqrt(2)}), and R(e^{-pi sqrt(8)})."
+    },
+    {
+      "book_page": 205,
+      "pdf_index": 240,
+      "section": "Appended Lost Notebook Sheets (pp. 178-216)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p205.png",
+      "summary": "Radical inversions of cubic and quadratic modular equations for R(x), plus compact three-variable identities (w - u^2 v)/(w + v^2) = w u and (u u' - v)/(u' - u) = u u' v^2."
+    },
+    {
+      "book_page": 206,
+      "pdf_index": 241,
+      "section": "Appended Lost Notebook Sheets (pp. 178-216)",
+      "cluster": "analytic_special_values",
+      "rendered_png": "work/pages/qcf/p206.png",
+      "summary": "Septic modular equation for phi(x^{1/7})/phi(x^7) and golden-ratio infinite-product factorizations of R(x)^{-1/2} +- ((sqrt(5)-+1)/2) R(x)^{1/2}."
+    },
+    {
+      "book_page": 208,
+      "pdf_index": 243,
+      "section": "Appended Lost Notebook Sheets (pp. 178-216)",
+      "cluster": "analytic_special_values",
+      "rendered_png": "work/pages/qcf/p208.png",
+      "summary": "Kloosterman-sum vanishing criteria and radical formulas for R(x), R(x^2), R(x)^5, and R(x^2)^5 in terms of eta-quotient parameter t."
+    },
+    {
+      "book_page": 210,
+      "pdf_index": 245,
+      "section": "Appended Lost Notebook Sheets (pp. 178-216)",
+      "cluster": "analytic_special_values",
+      "rendered_png": "work/pages/qcf/p210.png",
+      "summary": "Table of explicit singular-modulus evaluations of S(e^{-pi/sqrt(5n)}), including S(e^{-pi/sqrt(5)}), S(e^{-pi/sqrt(35)}), and S(e^{-pi sqrt(7/5)})."
+    },
+    {
+      "book_page": 363,
+      "pdf_index": 398,
+      "section": "Other Unpublished Papers / Letters to Hardy (pp. 363-366)",
+      "cluster": "rr_cf_core",
+      "rendered_png": "work/pages/qcf/p363.png",
+      "summary": "'Additional results' (1)-(5): q^4-denominator series ratio for x R_tilde(x), differential equation 5x d/dx(1/R_tilde), and Eisenstein/Lambert identity for R(x^5) + 1/R(x^5)."
+    },
+    {
+      "book_page": 364,
+      "pdf_index": 399,
+      "section": "Other Unpublished Papers / Letters to Hardy (pp. 363-366)",
+      "cluster": "rr_cf_core",
+      "rendered_png": "work/pages/qcf/p364.png",
+      "summary": "Results (6)-(9): Eisenstein/Lambert identity for R^{-5} + R^5, iconic 1/R - 1 - R (with denominator slip f(-x) for f(-x^5)) and 1/R^5 - 11 - R^5 formulas, dual R(x^5) identities, and modular reciprocity (alpha beta = pi^2/5)."
+    },
+    {
+      "book_page": 365,
+      "pdf_index": 400,
+      "section": "Other Unpublished Papers / Letters to Hardy (pp. 363-366)",
+      "cluster": "rr_cf_modular",
+      "rendered_png": "work/pages/qcf/p365.png",
+      "summary": "Results (10)-(14): Flagship modular equations linking R(x) with R(x^2) (including U,V quintic and t-parametrization), R(x^3), S(x) = -R(-x), R(x^4), and R(x^5)."
+    },
+    {
+      "book_page": 366,
+      "pdf_index": 401,
+      "section": "Other Unpublished Papers / Letters to Hardy (pp. 363-366)",
+      "cluster": "cubic_cf",
+      "rendered_png": "work/pages/qcf/p366.png",
+      "summary": "Result (15): Ramanujan's cubic continued fraction G_3(x): infinite product (a), psi identities (b, slip psi(x) for psi(x^3)), phi identities (c, slip phi(-x) for phi(-x^3)), eta identities (d), and explicit evaluation G_3(e^{-pi sqrt(10)})."
+    }
+  ]
+}
