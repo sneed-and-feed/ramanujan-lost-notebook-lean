@@ -1,0 +1,97 @@
+version: "v0.4"
+
+project:
+  name: "Ramanujan's Forty Identities for the Rogers–Ramanujan Functions"
+  authors:
+    - "Noah Cohen"
+  responsible_maintainers:
+    - "Noah Cohen"
+  license: "Apache-2.0"
+  description: >-
+    Complete machine-checked Lean 4 formalization of all 42 entries from G. N. Watson's
+    handwritten copy of Srinivasa Ramanujan's Forty Identities for the Rogers–Ramanujan Functions
+    G(q) and H(q) (Lost Notebook, pp. 236–237). All 39 true identities (p. 236 entries 1–23
+    and p. 237 entries 1–7, 9–13, 15–17, and 19) are proved unconditionally as exact formal
+    power-series equalities in R⟦X⟧ over an arbitrary commutative ring R, using cleared
+    denominators where appropriate (with p. 236 entry 19 stated in its squared cleared form,
+    p. 236 entry 20 stated under q ↦ q² cleared by 4q using PowerSeries.invOfUnit, and p. 237
+    entry 19 stated as its cleared quadratic equation without fixing the radical sign branch in
+    the target type). The three companion manuscript copying-slip disproofs on p. 237 are strict
+    inequalities in R⟦X⟧ under their exact non-degeneracy hypotheses: entry 8 (under the '+'
+    reading of the omitted operator, using PowerSeries.invOfUnit) requires 4 ≠ 0, entry 14
+    (using PowerSeries.invOfUnit) requires [Nontrivial R], and entry 18 requires 2 ≠ 0. Proofs
+    combine 2D bilateral theta-series identities, modular eta/lattice reductions (including
+    levels 19 and 39), and Sturm-bound verifications in formal power series, relying strictly on
+    standard Lean 4 kernel axioms.
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: ["11F20", "11F37", "33D15"]
+
+sources:
+  - title: "Ramanujan's Forty Identities for the Rogers-Ramanujan Functions"
+    type: book
+    authors:
+      - "Bruce C. Berndt"
+      - "Geumlan Choi"
+      - "Youn-Seo Choi"
+      - "Heekyoung Hahn"
+      - "Boon Pin Yeap"
+      - "Ae Ja Yee"
+      - "Hamza Yeşilyurt"
+      - "Jinhee Yi"
+    venue: "Memoirs of the American Mathematical Society, Vol. 188, No. 880"
+    year: 2007
+    doi: "https://doi.org/10.1090/memo/0880"
+    relationship: adapts
+    note: >-
+      Adapts the classification and proofs of Ramanujan's forty identities (pp. 236–237 of the
+      Lost Notebook) to a purely algebraic formal power-series setting in R⟦X⟧ over arbitrary
+      commutative rings R, using theta dissections, lattice bijections (levels 19 and 39), and
+      formal modular Sturm bounds without complex-analytic convergence hypotheses.
+  - title: "On a Type of Modular Relation"
+    type: paper
+    authors:
+      - "L. J. Rogers"
+    venue: "Proceedings of the London Mathematical Society"
+    year: 1921
+    doi: "https://doi.org/10.1112/plms/s2-19.1.387"
+    relationship: background
+    note: >-
+      Early classical proofs of several of the low-level Rogers–Ramanujan modular relations
+      later collected in Watson's handwritten list.
+  - title: "The Lost Notebook and Other Unpublished Papers"
+    type: book
+    authors:
+      - "Srinivasa Ramanujan"
+    venue: "Narosa Publishing House, New Delhi"
+    year: 1988
+    relationship: formalizes
+    note: >-
+      Formalizes all 39 true identities from Watson's handwritten list on pp. 236–237 in R⟦X⟧
+      (cleared-denominator forms where appropriate, squared cleared form for p. 236 entry 19,
+      q ↦ q² cleared by 4q for p. 236 entry 20, and cleared quadratic equation without fixing the
+      radical sign branch for p. 237 entry 19) and formally disproves the three manuscript copying
+      slips on p. 237 (entries 8, 14, and 18) as strict inequalities under their stated ring
+      hypotheses (4 ≠ 0, [Nontrivial R], and 2 ≠ 0, respectively).
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Formalized using an agentic Lean 4 workflow powered by Google DeepMind Gemini models
+        via the Antigravity system paired with Lean LSP MCP interactive tooling for proof
+        exploration, golfing, and kernel verification under maintainer direction and human
+        oversight. All declarations rely strictly on standard Lean 4 kernel axioms
+        (propext, Quot.sound, Classical.choice).
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Noah Cohen"
+  notes: >-
+    Challenge.lean is hermetic (imports strictly Mathlib.RingTheory.PowerSeries.Expand and
+    Mathlib.RingTheory.PowerSeries.Inverse) and declares all 42 targets (39 equalities and
+    3 manuscript copying-slip disproofs) with intentional sorry proof holes and tactic-free
+    signatures. Solution.lean proves all 42 targets with zero sorries, zero compiler/linter
+    warnings, and strict standard-axiom closure.
